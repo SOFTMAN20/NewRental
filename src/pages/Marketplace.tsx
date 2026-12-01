@@ -90,6 +90,23 @@ const Marketplace = () => {
     // Default mock listings with real product images from public/images/market image/
     const defaultMockListings: MarketplaceListing[] = [
       {
+        id: 'mock-3',
+        title: 'Kitanda - Bed Frame 5×6 & 4×6',
+        description: 'Quality bed frames available in two sizes. Choose what fits your room best!',
+        price: 200000,
+        condition: 'like_new',
+        category_id: 'furniture',
+        location: 'MUST, Mbeya',
+        images: ['/images/market image/kitanda 250k.jpeg'],
+        seller_id: 'mock-user',
+        status: 'active',
+        is_sold: false,
+        views_count: 67,
+        created_at: '2026-11-01T12:00:00.000Z',
+        updated_at: '2026-11-01T12:00:00.000Z',
+        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' }
+      },
+      {
         id: 'mock-1',
         title: 'Kitanda cha Mbao - Wooden Bed Frame',
         description: 'Beautiful wooden bed frame, solid construction. Perfect for student rooms. Strong and durable.',
@@ -121,23 +138,6 @@ const Marketplace = () => {
         views_count: 124,
         created_at: '2026-10-27T14:30:00.000Z',
         updated_at: '2026-10-27T14:30:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' }
-      },
-      {
-        id: 'mock-3',
-        title: 'Kitanda - Bed Frame 5×6 & 4×6',
-        description: 'Quality bed frames available in two sizes. Choose what fits your room best!',
-        price: 200000,
-        condition: 'like_new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kitanda 250k.jpeg'],
-        seller_id: 'mock-user',
-        status: 'active',
-        is_sold: false,
-        views_count: 67,
-        created_at: '2026-10-26T09:15:00.000Z',
-        updated_at: '2026-10-26T09:15:00.000Z',
         category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' }
       },
       {
@@ -563,14 +563,15 @@ const Marketplace = () => {
               <p className="text-gray-600 mt-2">Buy and sell student essentials</p>
             </div>
             
-            {/* Sell Item Button - Disabled */}
-            <Button 
-              disabled
-              className="rounded-xl bg-gray-400 cursor-not-allowed shadow-lg h-11 px-6 font-semibold opacity-60"
-            >
-              <Plus className="h-5 w-5 mr-2" />
-              Sell Item
-            </Button>
+            {/* Sell Item Button - Active */}
+            <Link to="/marketplace/add">
+              <Button 
+                className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg h-11 px-6 font-semibold transition-all duration-300 hover:scale-105"
+              >
+                <Plus className="h-5 w-5 mr-2" />
+                Sell Item
+              </Button>
+            </Link>
           </div>
 
           {/* Category Filters */}
@@ -651,9 +652,9 @@ const Marketplace = () => {
           </div>
         )}
 
-        {/* Items Grid - Improved Layout */}
+        {/* Items Grid - 3 items per row on desktop, 1 on mobile */}
         {!isLoading && sortedListings.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
             {sortedListings.map((listing) => (
               <ItemCard
                 key={listing.id}

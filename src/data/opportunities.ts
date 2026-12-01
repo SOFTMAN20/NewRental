@@ -146,42 +146,217 @@ Programu hii inaendeshwa na Wizara ya Mawasiliano na Teknolojia ya Habari kwa us
   // CORPORATE & INTERNATIONAL OPPORTUNITIES
   {
     id: '4',
-    title: 'Vodacom Internship Programme 2027 - Technology & Digital',
+    title: 'Vodacom Early Careers Programme 2027 - Internship & Graduate',
     type: 'internship' as const,
     organization_name: 'Vodacom Tanzania',
     organization_logo: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=200',
-    location: 'Dar es Salaam',
+    location: 'Dar es Salaam, Tanzania',
     is_remote: false,
     compensation_type: 'paid',
-    compensation_amount: 'TZS 800,000/month',
-    application_deadline: 'Rolling basis',
-    description: '12-month paid internship in fast-paced digital environment. Gain hands-on experience in telecommunications, M-Pesa, network operations, and digital solutions.',
-    long_description: `Join Vodacom Tanzania's prestigious internship programme and launch your career in telecommunications and digital innovation. This 12-month paid internship offers unparalleled exposure to cutting-edge technology, industry best practices, and professional development.
+    compensation_amount: 'TZS 1,200,000 - 1,800,000/month',
+    application_deadline: 'Annual intake - Check website',
+    description: '12-month paid internship or Graduate Trainee programme in telecommunications, M-Pesa, technology & digital innovation. 40-60% conversion rate to permanent roles.',
+    long_description: `Join Vodacom Tanzania's prestigious Early Careers Programme and launch your career in telecommunications and digital innovation. This 12-month paid programme offers unparalleled exposure to cutting-edge technology, industry best practices, and professional development.
 
-As an intern at Vodacom, you'll work on real projects that impact millions of customers across Tanzania. Gain hands-on experience in telecommunications infrastructure, M-Pesa financial services, network operations, and digital solutions.`,
+**Two Tracks Available:**
+- **Internship Programme**: For current students or recent graduates, gain workplace experience in telecommunications, fintech (M-Pesa), network operations, and digital solutions
+- **Graduate Trainee/Discover Programme**: Structured 12-24 month development pathway with rotations across different business units
+
+As part of Vodacom's talent pipeline, you'll work on real projects impacting millions of customers across Tanzania. Strong conversion rate of 40-60% to permanent employment for high performers.`,
     requirements: [
-      'Currently enrolled in or recently graduated from Bachelor\'s/Master\'s degree',
-      'Strong academic performance (GPA 3.0+)',
-      'Interest in telecommunications and technology',
+      'Bachelor\'s degree (completed or in final year)',
+      'Strong academic performance (minimum 2:1 or GPA 3.0+)',
+      'Interest in telecommunications, technology, or business',
       'Excellent communication skills in English and Swahili',
-      'Problem-solving mindset',
+      'Problem-solving mindset and innovation focus',
+      'Tanzanian national or work permit holder',
     ],
     benefits: [
-      'Competitive monthly stipend (TZS 800,000)',
-      'Hands-on technology experience',
-      'Professional mentorship',
-      'Potential for permanent employment',
+      'Competitive monthly stipend (TZS 1,200,000 - 1,800,000)',
+      'Hands-on technology & business experience',
+      'Professional mentorship from industry leaders',
+      '40-60% conversion rate to permanent roles',
+      'Health insurance coverage',
       'Certificate of completion',
+      'Networking with Vodafone global network',
+      'Potential for international exposure',
     ],
     application_url: 'https://vodacom.co.tz/careers',
-    application_instructions: 'Visit careers portal, create account, upload CV and transcripts, write cover letter, submit before deadline.',
+    application_instructions: 'Visit Vodacom careers portal, create account, upload CV and academic transcripts, complete online assessments, write compelling cover letter highlighting your interest in telecommunications.',
     is_featured: true,
-    views_count: 1247,
+    views_count: 4247,
     created_at: '2027-01-10T08:00:00.000Z',
-    duration: '12 months',
+    duration: '12 months (Internship) or 12-24 months (Graduate Trainee)',
     contact_email: 'careers@vodacom.co.tz',
     organization_website: 'https://vodacom.co.tz',
-    tags: ['Technology', 'Telecommunications', 'Digital'],
+    tags: ['Technology', 'Telecommunications', 'Digital', 'M-Pesa', 'FinTech'],
+  },
+  {
+    id: '100',
+    title: 'CRDB Bank Graduate Trainee Programme 2027',
+    type: 'job' as const,
+    organization_name: 'CRDB Bank PLC',
+    organization_logo: 'https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?w=200',
+    location: 'Dar es Salaam & Nationwide Branches',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'TZS 1,000,000 - 1,500,000/month',
+    application_deadline: 'Annual recruitment - Check website',
+    description: 'Comprehensive 18-24 month banking graduate programme. Structured rotations across retail banking, corporate banking, risk management, and digital banking. Clear leadership track.',
+    long_description: `CRDB Bank, Tanzania's largest bank with TZS 7.2 trillion in assets, offers an exceptional Graduate Trainee Programme for ambitious young professionals seeking careers in banking and financial services.
+
+**Programme Highlights:**
+Join CRDB's structured development pathway featuring rotations across key business units including retail banking, corporate banking, risk management, credit analysis, and digital banking innovations. Learn from industry experts while contributing to Tanzania's economic growth.
+
+CRDB partners with COSTECH and ICTC on the 'IMBEJU' program empowering women and youth entrepreneurs, giving trainees exposure to impactful financial inclusion work.
+
+**Career Pathway:**
+High performers progress to roles like Relationship Manager, Branch Manager, or specialist positions in Risk, Treasury, or Digital Banking within 2-3 years.`,
+    requirements: [
+      'Bachelor\'s degree in Business, Finance, Economics, IT, or related field',
+      'Strong academic performance (minimum 2:1 or GPA 3.5+)',
+      'Excellent analytical and numerical skills',
+      'Strong communication and interpersonal abilities',
+      'Customer service orientation',
+      'Proficiency in English and Swahili',
+      'Tanzanian national',
+    ],
+    benefits: [
+      'Competitive salary (TZS 1,000,000 - 1,500,000/month)',
+      'Comprehensive health insurance',
+      'Structured 18-24 month rotations',
+      'Professional banking certifications (ACIB, CFA support)',
+      'Clear career progression pathway',
+      'Mentorship from senior bankers',
+      'Learning and development opportunities',
+      'Potential for salary raises and promotions',
+      'Exposure to Tanzania\'s largest bank operations',
+    ],
+    application_url: 'https://konekt-crdb.niajiri.africa/',
+    application_instructions: 'Apply through CRDB\'s Konekt-CRDB Niajiri portal. Submit CV, academic transcripts, cover letter, and complete online assessments. Assessment includes numerical reasoning, personality tests, and case studies.',
+    is_featured: true,
+    views_count: 3842,
+    created_at: '2027-01-15T08:00:00.000Z',
+    duration: '18-24 months',
+    contact_email: 'careers@crdbbank.com',
+    organization_website: 'https://crdbbank.co.tz',
+    tags: ['Banking', 'Finance', 'Graduate Programme', 'Leadership', 'FinTech'],
+  },
+  {
+    id: '101',
+    title: 'PesaTech Africa Fintech Accelerator Programme',
+    type: 'grant' as const,
+    organization_name: 'PesaTech Africa & UNCDF',
+    organization_logo: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200',
+    location: 'Tanzania (Hybrid - Remote + In-person)',
+    is_remote: true,
+    compensation_type: 'paid',
+    compensation_amount: 'Equity-free funding + technical support',
+    application_deadline: 'Rolling applications',
+    description: 'Fintech ecosystem acceleration program for innovative financial technology enterprises in Tanzania. Equity-free support, mentorship, funding access, and market linkages.',
+    long_description: `The PesaTech Accelerator is UNCDF's flagship fintech ecosystem acceleration program launched in Tanzania in 2022 to catalyze the growth of innovative fintech enterprises serving underserved populations.
+
+**Program Focus:**
+Supports early to growth-stage fintech startups developing solutions in mobile money, digital lending, insurtech, payments, savings, and financial inclusion technologies.
+
+**What You Get:**
+- Equity-free grant funding for product development
+- Technical assistance and business coaching
+- Access to payment infrastructure and APIs
+- Regulatory guidance for Tanzania's fintech landscape
+- Investor connections and demo days
+- Market linkages with banks, MNOs, and corporates
+
+**Impact to Date:**
+PesaTech-supported startups have collectively reached over 2 million users and raised $15M+ in follow-on funding since 2022.`,
+    requirements: [
+      'Tanzania-registered fintech startup',
+      'Minimum viable product (MVP) or beyond',
+      'Focus on financial inclusion',
+      'Serving underserved/unbanked populations',
+      'Strong founding team',
+      'Clear business model',
+      'Legal compliance readiness',
+    ],
+    benefits: [
+      'Equity-free grant funding',
+      'Technical and business mentorship',
+      'Access to payment rails and APIs',
+      'Regulatory support',
+      'Investor introductions',
+      'Market access support',
+      'Alumni network',
+      'UNCDF global fintech community access',
+    ],
+    application_url: 'https://pesatechafrica.com/',
+    application_instructions: 'Complete online application with company profile, product demo, traction metrics, financial projections, and team bios. Selection is rolling throughout the year.',
+    is_featured: true,
+    views_count: 2156,
+    created_at: '2027-01-14T08:00:00.000Z',
+    duration: '6-12 months',
+    contact_email: 'info@pesatechafrica.com',
+    organization_website: 'https://pesatechafrica.com/',
+    tags: ['FinTech', 'Accelerator', 'Financial Inclusion', 'Startups', 'UNCDF'],
+  },
+  {
+    id: '102',
+    title: 'Mastercard Foundation EdTech Fellowship Tanzania - Cohort 3',
+    type: 'grant' as const,
+    organization_name: 'Mastercard Foundation & Sahara Consult',
+    organization_logo: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=200',
+    location: 'Tanzania',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'Equity-free acceleration + funding',
+    application_deadline: 'Opens December 2026 for Cohort 3',
+    description: '6-month EdTech acceleration supporting 10 promising education technology companies in Tanzania. Focus on improving learning outcomes through locally-designed digital solutions.',
+    long_description: `The Mastercard Foundation EdTech Fellowship Tanzania is accelerating the country's education innovation ecosystem by supporting promising EdTech startups to scale locally-designed solutions that improve learning outcomes.
+
+**Program Overview:**
+Delivered by Sahara Consult in partnership with Mastercard Foundation, this intensive 6-month acceleration provides EdTech companies with funding, mentorship, technical support, and market access to scale their innovations.
+
+**Cohort 2 Impact (2024):**
+10 Fellows presented their innovations to investors, government stakeholders, educators, and development partners, securing pilot agreements with schools and districts across Tanzania.
+
+**Focus Areas:**
+- Digital learning platforms
+- Teacher professional development tech
+- Assessment and data analytics tools
+- EdTech for marginalized communities
+- Early grade literacy and numeracy solutions
+- STEM education innovations
+
+**What Makes This Different:**
+Strong emphasis on local context, Swahili language support, integration with Tanzania's education system, and sustainable business models serving government and private schools.`,
+    requirements: [
+      'Tanzania-registered EdTech company',
+      'Product addressing learning outcome challenges',
+      'Evidence of impact or pilot traction',
+      'Focus on primary/secondary education',
+      'Scalability potential within Tanzania',
+      'Strong founding team',
+      'Commitment to measurable learning outcomes',
+    ],
+    benefits: [
+      'Equity-free funding for acceleration',
+      'Business model refinement',
+      'Product development support',
+      'Go-to-market strategy',
+      'Access to schools and education stakeholders',
+      'Investor pitch preparation and introductions',
+      'Mastercard Foundation network access',
+      'Government stakeholder connections',
+      'Potential for follow-on support',
+    ],
+    application_url: 'https://mastercardfdn.org/en/news/supporting-promising-edtech-companies-the-mastercard-foundation-edtech-fellowship-opens-applications-for-the-second-cohort-in-tanzania/',
+    application_instructions: 'Applications open December 2026. Submit company profile, product demo, impact data, team information, and vision for scaling. Selection includes pitch presentations.',
+    is_featured: true,
+    views_count: 1876,
+    created_at: '2027-01-13T08:00:00.000Z',
+    duration: '6 months',
+    contact_email: 'edtech@saharaconsult.co.tz',
+    organization_website: 'https://mastercardfdn.org',
+    tags: ['EdTech', 'Education', 'Technology', 'Mastercard Foundation', 'Acceleration'],
   },
   {
     id: '2',
@@ -1232,5 +1407,344 @@ Funded through returns from government investments, this program provides meanin
     contact_email: 'info@mawasiliano.go.tz',
     organization_website: 'https://jamiihunt.mawasiliano.go.tz',
     tags: ['Government', 'Apprenticeship', 'Public Service', 'Youth Employment'],
+  },
+  {
+    id: '103',
+    title: 'Airtel Tanzania Graduate Trainee Programme 2027',
+    type: 'job' as const,
+    organization_name: 'Airtel Tanzania PLC',
+    organization_logo: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=200',
+    location: 'Dar es Salaam, Tanzania',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'TZS 900,000 - 1,200,000/month',
+    application_deadline: 'Check website for annual intake',
+    description: '16-month fixed-term graduate development programme. Gain workplace experience in telecommunications, Airtel Money, network operations, and digital services through structured training.',
+    long_description: `Airtel Tanzania's Graduate Trainee program is a comprehensive 16-month fixed-term development journey designed for ambitious graduates ready to build careers in telecommunications and digital innovation.
+
+**Program Structure:**
+Carefully designed training program combining classroom learning with hands-on experience across multiple departments including Customer Service, Marketing, Networks, IT, Mobile Money, Finance, and Sales & Distribution.
+
+**Why Airtel:**
+Join Africa's leading telecommunications provider serving millions of customers. Airtel is proud to be an equal opportunity employer committed to diversity and inclusion. Build your career across Airtel's African operations.
+
+**Career Pathways:**
+Graduates progress to roles in Customer Operations, Network Engineering, Product Management, Digital Services, Airtel Money, or Enterprise Solutions based on performance and interests.`,
+    requirements: [
+      'Bachelor\'s degree in Business, IT, Engineering, or related field',
+      'Graduated within last 3 years',
+      'Strong academic performance',
+      'Excellent communication and interpersonal skills',
+      'Passion for telecommunications and technology',
+      'Team player with leadership potential',
+      'Tanzanian national',
+    ],
+    benefits: [
+      'Competitive monthly salary (TZS 900,000 - 1,200,000)',
+      '16-month structured training program',
+      'Cross-functional rotations',
+      'Professional mentorship',
+      'Health insurance coverage',
+      'Career progression opportunities',
+      'Pan-African network exposure',
+      'Certificate upon completion',
+      'Potential for permanent employment',
+    ],
+    application_url: 'https://testmain.airtel.africa/tz/about/careers',
+    application_instructions: 'Email CV and application to recruitment@airtel.co.tz when positions are advertised. Monitor Airtel Tanzania website and newspapers for announcements. Selection includes aptitude tests and interviews.',
+    is_featured: true,
+    views_count: 2847,
+    created_at: '2027-01-16T08:00:00.000Z',
+    duration: '16 months',
+    contact_email: 'recruitment@airtel.co.tz',
+    organization_website: 'https://testmain.airtel.africa/tz',
+    tags: ['Telecommunications', 'Graduate Programme', 'Technology', 'Mobile Money'],
+  },
+  {
+    id: '104',
+    title: 'NMB Bank Management Trainee Programme 2027',
+    type: 'job' as const,
+    organization_name: 'NMB Bank PLC',
+    organization_logo: 'https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=200',
+    location: 'Head Office & Zones (Dar, Arusha, Mwanza, Mbeya)',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'TZS 1,000,000 - 1,400,000/month',
+    application_deadline: 'Check website - Annual recruitment',
+    description: '2-year banking development programme with practical orientation and fast-track skills development. Clear leadership track and succession planning pathway.',
+    long_description: `NMB Bank's Management Trainee Programme is a prestigious 2-year development journey preparing future banking leaders through intensive training, mentorship, and practical experience.
+
+**Programme Highlights:**
+- Practical banking orientation across multiple departments
+- Fast-track skills development for key roles
+- Succession planning preparation
+- Rotations through Retail Banking, Corporate Banking, Credit, Risk, Operations, Digital Banking
+- Structured pathway to Branch Manager, Relationship Manager, or specialist roles
+
+**Requirements Detail:**
+NMB seeks high-performing graduates (minimum GPA 3.8+) with strong analytical skills, customer service orientation, and leadership potential. Programme requires passing intensive trainings and mentorship sessions.
+
+**Career Impact:**
+Management Trainees are groomed to take up identified key roles within the bank. Programme alumni occupy senior positions across NMB's nationwide network.`,
+    requirements: [
+      'Bachelor\'s degree in Business, Finance, Economics, Accounting, IT, or related field',
+      'Strong academic performance (minimum GPA 3.8/4.0)',
+      'Fresh graduate or up to 1 year experience',
+      'Excellent analytical and numerical skills',
+      'Strong communication skills in English and Swahili',
+      'Customer service orientation',
+      'Leadership potential and integrity',
+      'Tanzanian national',
+    ],
+    benefits: [
+      'Competitive salary (TZS 1,000,000 - 1,400,000/month)',
+      'Comprehensive health insurance',
+      '2-year structured development programme',
+      'Cross-departmental rotations',
+      'Intensive training and mentorship',
+      'Clear leadership track',
+      'Professional banking certifications support',
+      'Fast-track career progression',
+      'Succession planning pathway',
+    ],
+    application_url: 'https://go.nmbbank.co.tz/careers',
+    application_instructions: 'Apply through NMB recruitment portal when positions are advertised. Submit CV, academic transcripts, and certificates. Selection includes aptitude tests, interviews, and assessment center.',
+    is_featured: true,
+    views_count: 3421,
+    created_at: '2027-01-17T08:00:00.000Z',
+    duration: '2 years',
+    contact_email: 'careers@nmbbank.co.tz',
+    organization_website: 'https://www.nmbbank.co.tz',
+    tags: ['Banking', 'Finance', 'Management Trainee', 'Leadership', 'Career Development'],
+  },
+  {
+    id: '105',
+    title: 'NMB Bank Internship Programme 2027',
+    type: 'internship' as const,
+    organization_name: 'NMB Bank PLC',
+    organization_logo: 'https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=200',
+    location: 'Nationwide - All NMB Branches',
+    is_remote: false,
+    compensation_type: 'stipend',
+    compensation_amount: 'TZS 400,000 - 600,000/month',
+    application_deadline: 'Check website - Rolling intake',
+    description: '1-year internship programme for fresh graduates to gain banking experience in their field of study. Hands-on learning in retail banking, operations, IT, or support functions.',
+    long_description: `NMB Bank's Internship Programme provides fresh graduates with valuable one-year banking experience, bridging the gap between academic learning and professional practice.
+
+**Programme Structure:**
+Interns are placed in departments matching their field of study - Banking Operations, IT, Finance, Marketing, Human Resources, Risk Management, or Customer Service. Receive on-the-job training and mentorship from experienced bankers.
+
+**Learning Opportunities:**
+- Banking systems and procedures
+- Customer relationship management
+- Financial analysis and reporting
+- Digital banking operations
+- Regulatory compliance
+- Professional workplace culture
+
+**Career Pathway:**
+High-performing interns may be considered for permanent roles or the Management Trainee Programme upon completion.`,
+    requirements: [
+      'Fresh graduate (graduated within last 2 years)',
+      'Bachelor\'s degree in relevant field',
+      'Good academic performance',
+      'Basic computer skills',
+      'Good communication skills',
+      'Willingness to learn',
+      'Tanzanian national',
+    ],
+    benefits: [
+      'Monthly stipend (TZS 400,000 - 600,000)',
+      '1-year hands-on banking experience',
+      'Mentorship from banking professionals',
+      'Certificate of completion',
+      'Networking opportunities',
+      'Potential pathway to permanent employment',
+      'Professional development',
+    ],
+    application_url: 'https://go.nmbbank.co.tz/careers',
+    application_instructions: 'Monitor NMB careers portal for internship announcements. Submit online application with CV, transcripts, and cover letter explaining your interest in banking.',
+    views_count: 2134,
+    created_at: '2027-01-17T08:00:00.000Z',
+    duration: '12 months',
+    contact_email: 'careers@nmbbank.co.tz',
+    organization_website: 'https://www.nmbbank.co.tz',
+    tags: ['Internship', 'Banking', 'Fresh Graduate', 'Professional Development'],
+  },
+  {
+    id: '106',
+    title: 'TANROADS Engineering Positions - Multiple Vacancies',
+    type: 'job' as const,
+    organization_name: 'Tanzania National Roads Agency (TANROADS)',
+    organization_logo: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=200',
+    location: 'Nationwide - All Regions',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'Government salary scale + benefits',
+    application_deadline: 'Check TANROADS website for current vacancies',
+    description: 'Engineering positions in road construction, maintenance, and project management. Roles include Works Inspector, Materials Engineer, Senior Engineer, and project-specific positions.',
+    long_description: `Tanzania National Roads Agency (TANROADS) is responsible for maintenance and development of 37,435 Km of trunk and regional roads network across Tanzania Mainland, plus Axle Load Control Operations.
+
+**Available Engineering Roles:**
+TANROADS regularly recruits engineers for various positions including:
+- Works Inspector (Road Works, Drainage/Structure)
+- Materials Engineer
+- Senior Engineer (Materials, Structural)
+- Project Engineers for specific construction contracts
+- Quality Control Engineers
+- Resident Engineers
+
+**Key Responsibilities:**
+Engineers work on road construction projects, quality assurance, materials testing, drainage systems, structural inspections, contract supervision, and ensuring compliance with engineering standards.
+
+**Career in Infrastructure:**
+Build your engineering career contributing to Tanzania's national infrastructure development. Work on major road projects connecting communities and driving economic growth.
+
+**Application Process:**
+Vacancies are announced throughout the year for different regions and projects. Requirements vary by position level.`,
+    requirements: [
+      'Bachelor\'s degree in Civil Engineering, Structural Engineering, or related field',
+      'Professional registration with ERB (for senior positions)',
+      'Relevant work experience (varies by position: 0-7+ years)',
+      'Knowledge of road construction standards and specifications',
+      'Computer skills (AutoCAD, MS Office)',
+      'Driving license (preferred)',
+      'Tanzanian national',
+    ],
+    benefits: [
+      'Government employment security',
+      'Salary per government scale',
+      'Health insurance (NHIF)',
+      'Pension benefits',
+      'Professional development opportunities',
+      'Field allowances',
+      'Contribution to national infrastructure',
+      'Career progression within government',
+    ],
+    application_url: 'https://tanroads.go.tz/',
+    application_instructions: 'Monitor TANROADS website and government job portals for vacancy announcements. Submit applications as per specific job advertisements with required documents (CV, certificates, transcripts, ERB registration).',
+    is_featured: false,
+    views_count: 1876,
+    created_at: '2027-01-18T08:00:00.000Z',
+    duration: 'Permanent employment',
+    contact_email: 'info@tanroads.go.tz',
+    organization_website: 'https://tanroads.go.tz',
+    tags: ['Engineering', 'Civil Engineering', 'Government', 'Infrastructure', 'Roads'],
+  },
+  {
+    id: '107',
+    title: 'Tanzania Startup Association (TSA) Membership & Support',
+    type: 'grant' as const,
+    organization_name: 'Tanzania Startup Association',
+    organization_logo: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=200',
+    location: 'Tanzania',
+    is_remote: true,
+    compensation_type: 'paid',
+    compensation_amount: 'Membership benefits + ecosystem support',
+    application_deadline: 'Rolling membership',
+    description: 'Join Tanzania\'s apex body for startup ecosystem. Access funding opportunities, policy advocacy, networking, mentorship, and programs supporting startup growth and innovation.',
+    long_description: `Tanzania Startup Association (TSA) is the apex body for the startup ecosystem in Tanzania, working to create a conducive environment for startups to flourish through policy advocacy, ecosystem building, and direct support programs.
+
+**TSA Mission:**
+Leveraging innovation to create new business models solving societal challenges. Working with key stakeholders, policy makers, and decision-makers to build Tanzania's innovation economy.
+
+**What TSA Offers:**
+- Policy advocacy for favorable startup regulations
+- Access to funding opportunities and investor networks
+- Ecosystem events (Demo Days, Pitch Competitions, Meetups)
+- Partnerships with government, corporates, and development partners
+- Startup visibility and market access
+- Networking with fellow entrepreneurs
+- Training and capacity building programs
+- International ecosystem connections
+
+**Member Benefits:**
+TSA members get priority access to grant programs (like ICT Wezesha Fund), invitations to government consultations, startup showcasing opportunities, and a strong collective voice for policy change.
+
+**Who Should Join:**
+Tanzanian startups, entrepreneurs, innovators, tech hubs, accelerators, and supporters of the startup ecosystem.`,
+    requirements: [
+      'Tanzanian startup or entrepreneur',
+      'Registered business (or in process)',
+      'Innovation-driven business model',
+      'Commitment to TSA community',
+      'Payment of membership fees',
+    ],
+    benefits: [
+      'Policy advocacy representation',
+      'Access to funding opportunities',
+      'Investor network connections',
+      'Ecosystem events and visibility',
+      'Government program priority access',
+      'Mentorship and peer learning',
+      'Market access support',
+      'International ecosystem linkages',
+    ],
+    application_url: 'https://tsa.co.tz/',
+    application_instructions: 'Visit TSA website to apply for membership. Complete membership form, provide business details, and pay membership fees. Different membership tiers available.',
+    is_featured: false,
+    views_count: 987,
+    created_at: '2027-01-18T08:00:00.000Z',
+    duration: 'Annual membership',
+    contact_email: 'info@tsa.co.tz',
+    organization_website: 'https://tsa.co.tz',
+    tags: ['Startups', 'Entrepreneurship', 'Ecosystem', 'Networking', 'Policy Advocacy'],
+  },
+  {
+    id: '108',
+    title: 'COSTECH Research Grants 2027 - Call for Proposals',
+    type: 'grant' as const,
+    organization_name: 'Tanzania Commission for Science & Technology (COSTECH)',
+    organization_logo: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=200',
+    location: 'Tanzania',
+    is_remote: false,
+    compensation_type: 'paid',
+    compensation_amount: 'TZS 20-150 million per project',
+    application_deadline: 'Check COSTECH website for call announcements',
+    description: 'Research funding for scientists, innovators, and researchers in Tanzania. Support for applied research, innovation, technology development, and commercialization projects.',
+    long_description: `COSTECH coordinates, promotes, and facilitates science, technology, and innovation in Tanzania through various grant programs supporting researchers, innovators, and institutions.
+
+**Grant Programs:**
+- **Applied Research Grants**: TZS 30-150 million for research projects addressing national development priorities
+- **Innovation Commercialization Grants**: Support for taking innovations to market
+- **Young Scientist Grants**: TZS 20-50 million for early-career researchers
+- **Collaborative Research Grants**: Multi-institutional research projects
+- **Technology Development Grants**: Engineering and technology innovation
+
+**Priority Areas:**
+Agriculture, Health, Energy, Water, ICT, Manufacturing, Environment, Natural Resources, Education, Governance
+
+**COSTECH Support:**
+Beyond funding, COSTECH provides research clearance, ethical approvals, innovation advisory, commercialization pathways, and connections to industry and government.
+
+**Application Process:**
+Calls for proposals announced periodically. Competitive selection based on scientific merit, innovation potential, and national development impact.`,
+    requirements: [
+      'Tanzanian researcher or research institution',
+      'Clear research proposal addressing national priorities',
+      'Qualified research team',
+      'Institutional affiliation and ethics approval',
+      'Budget justification',
+      'Potential for impact/commercialization',
+      'Compliance with COSTECH regulations',
+    ],
+    benefits: [
+      'Research grant funding (TZS 20-150 million)',
+      'Research clearance support',
+      'Access to COSTECH facilities',
+      'Commercialization advisory',
+      'Industry linkages',
+      'Publication support',
+      'Innovation ecosystem access',
+    ],
+    application_url: 'https://costech.or.tz/',
+    application_instructions: 'Monitor COSTECH website for Call for Proposals announcements. Submit detailed research proposal through COSTECH portal with all required documents (concept note, full proposal, budget, team CVs, ethics approval).',
+    is_featured: true,
+    views_count: 1654,
+    created_at: '2027-01-19T08:00:00.000Z',
+    duration: '1-3 years per project',
+    contact_email: 'dg@costech.or.tz',
+    organization_website: 'https://costech.or.tz',
+    tags: ['Research', 'Science', 'Innovation', 'Technology', 'COSTECH', 'Grants'],
   },
 ];

@@ -236,6 +236,7 @@ const Navigation = () => {
                 Fursa
               </Button>
             </Link>
+
             
             {/* Mobile About Link */}
             {/* <Link to="/about">
@@ -342,6 +343,7 @@ const Navigation = () => {
                 🎯 Opportunities
               </Button>
             </Link>
+
 
             {/* Contact Link - Kiungo cha mawasiliano */}
             {/* <Link to="/contact">

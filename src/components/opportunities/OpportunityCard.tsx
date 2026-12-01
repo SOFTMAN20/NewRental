@@ -2,8 +2,8 @@
  * OPPORTUNITY CARD COMPONENT
  * ==========================
  * 
- * Reusable card for displaying opportunity listings
- * Supports: Jobs, Scholarships, Internships, Field Opportunities
+ * Modern, polished card for displaying opportunity listings
+ * Supports: Jobs, Scholarships, Internships, Field Opportunities, Grants
  */
 
 import React from 'react';
@@ -12,8 +12,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { 
   Briefcase, GraduationCap, Building2, Globe, 
-  MapPin, Calendar, Clock, Heart, Share2,
-  DollarSign, TrendingUp
+  MapPin, Calendar, Clock, Heart, Eye,
+  DollarSign, TrendingUp, Sparkles, ArrowUpRight
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -28,7 +28,7 @@ interface OpportunityCardProps {
   compensation_type?: string;
   compensation_amount?: string;
   application_deadline: string;
-  application_url: string;  // Added for direct linking
+  application_url: string;
   description: string;
   is_featured?: boolean;
   views_count?: number;
@@ -37,32 +37,47 @@ interface OpportunityCardProps {
   created_at: string;
 }
 
-// Type icons and labels
+// Modern type configuration with gradients and colors
 const TYPE_CONFIG = {
   job: {
     icon: Briefcase,
     label: 'Job',
-    color: 'bg-blue-100 text-blue-700 border-blue-200',
+    badge: 'bg-blue-50 text-blue-700 border-blue-200',
+    gradient: 'from-blue-500 to-blue-600',
+    iconBg: 'bg-blue-100',
+    iconColor: 'text-blue-600',
   },
   scholarship: {
     icon: GraduationCap,
     label: 'Scholarship',
-    color: 'bg-purple-100 text-purple-700 border-purple-200',
+    badge: 'bg-purple-50 text-purple-700 border-purple-200',
+    gradient: 'from-purple-500 to-pink-500',
+    iconBg: 'bg-purple-100',
+    iconColor: 'text-purple-600',
   },
   internship: {
     icon: Building2,
     label: 'Internship',
-    color: 'bg-green-100 text-green-700 border-green-200',
+    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    gradient: 'from-emerald-500 to-teal-500',
+    iconBg: 'bg-emerald-100',
+    iconColor: 'text-emerald-600',
   },
   grant: {
     icon: TrendingUp,
     label: 'Grant & Funding',
-    color: 'bg-pink-100 text-pink-700 border-pink-200',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+    gradient: 'from-rose-500 to-pink-500',
+    iconBg: 'bg-rose-100',
+    iconColor: 'text-rose-600',
   },
   field_opportunity: {
     icon: Globe,
     label: 'Field Opportunity',
-    color: 'bg-orange-100 text-orange-700 border-orange-200',
+    badge: 'bg-amber-50 text-amber-700 border-amber-200',
+    gradient: 'from-amber-500 to-orange-500',
+    iconBg: 'bg-amber-100',
+    iconColor: 'text-amber-600',
   },
 };
 
@@ -77,7 +92,7 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
   compensation_type,
   compensation_amount,
   application_deadline,
-  application_url,  // Added
+  application_url,
   description,
   is_featured,
   views_count,
@@ -88,64 +103,83 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
   const typeConfig = TYPE_CONFIG[type];
   const TypeIcon = typeConfig.icon;
 
-  // Calculate days until deadline
-  const daysUntilDeadline = Math.ceil(
-    (new Date(application_deadline).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
-  );
-  const isUrgent = daysUntilDeadline <= 7 && daysUntilDeadline > 0;
-  const isExpired = daysUntilDeadline < 0;
+  // Calculate days until deadline - handle invalid dates gracefully
+  const deadlineDate = new Date(application_deadline);
+  const isValidDate = !isNaN(deadlineDate.getTime()) && application_deadline && !application_deadline.toLowerCase().includes('check') && !application_deadline.toLowerCase().includes('rolling');
+  
+  const daysUntilDeadline = isValidDate ? Math.ceil(
+    (deadlineDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+  ) : null;
+  
+  const isUrgent = daysUntilDeadline !== null && daysUntilDeadline <= 7 && daysUntilDeadline > 0;
+  const isExpired = daysUntilDeadline !== null && daysUntilDeadline < 0;
 
   return (
-    <Card className={`group hover:shadow-xl transition-all duration-300 relative overflow-hidden ${
-      is_featured ? 'ring-2 ring-purple-400 ring-offset-2' : ''
+    <Card className={`group relative h-full overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
+      is_featured 
+        ? 'border-purple-200 bg-gradient-to-br from-purple-50/50 to-pink-50/50' 
+        : 'border-gray-200 hover:border-gray-300'
     }`}>
-      {/* Featured Badge */}
+      {/* Top gradient accent line */}
+      <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${typeConfig.gradient}`} />
+
+      {/* Featured badge */}
       {is_featured && (
-        <div className="absolute top-0 right-0 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 text-xs font-semibold rounded-bl-lg flex items-center gap-1">
-          <TrendingUp className="h-3 w-3" />
-          Featured
+        <div className="absolute right-4 top-4 z-10">
+          <Badge className="border-purple-200 bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg">
+            <Sparkles className="mr-1 h-3 w-3" />
+            Featured
+          </Badge>
         </div>
       )}
 
-      <CardContent className="p-4 sm:p-5">
-        {/* Header with Logo and Type */}
-        <div className="flex items-start gap-3 mb-3">
+      <CardContent className="flex h-full flex-col p-6">
+        {/* Header: Logo + Badge + Favorite */}
+        <div className="mb-4 flex items-start gap-4">
           {/* Organization Logo */}
-          <div className="flex-shrink-0">
+          <div className="relative flex-shrink-0">
             {organization_logo ? (
-              <img
-                src={organization_logo}
-                alt={organization_name}
-                className="w-12 h-12 rounded-lg object-cover border border-gray-200"
-              />
+              <div className="h-14 w-14 overflow-hidden rounded-xl border-2 border-white shadow-md ring-2 ring-gray-100">
+                <img
+                  src={organization_logo}
+                  alt={organization_name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             ) : (
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center border border-gray-200">
-                <TypeIcon className="h-6 w-6 text-blue-600" />
+              <div className={`flex h-14 w-14 items-center justify-center rounded-xl border-2 border-white shadow-md ring-2 ring-gray-100 ${typeConfig.iconBg}`}>
+                <TypeIcon className={`h-7 w-7 ${typeConfig.iconColor}`} />
               </div>
             )}
           </div>
 
           {/* Type Badge and Favorite */}
-          <div className="flex-1 flex items-start justify-between">
-            <Badge className={`${typeConfig.color} border`}>
-              <TypeIcon className="h-3 w-3 mr-1" />
-              {typeConfig.label}
-            </Badge>
+          <div className="flex flex-1 items-start justify-between gap-2">
+            <div>
+              <Badge className={`border ${typeConfig.badge} font-semibold`}>
+                <TypeIcon className="mr-1.5 h-3.5 w-3.5" />
+                {typeConfig.label}
+              </Badge>
+            </div>
 
             {/* Favorite Button */}
             {onToggleFavorite && (
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={(e) => {
                   e.preventDefault();
                   onToggleFavorite(id);
                 }}
-                className="h-8 w-8 p-0 hover:bg-red-50"
+                className={`h-9 w-9 rounded-full transition-all ${
+                  isFavorited 
+                    ? 'bg-red-50 text-red-500 hover:bg-red-100' 
+                    : 'text-gray-400 hover:bg-gray-100 hover:text-red-500'
+                }`}
               >
                 <Heart
-                  className={`h-4 w-4 ${
-                    isFavorited ? 'fill-red-500 text-red-500' : 'text-gray-400'
+                  className={`h-5 w-5 transition-transform hover:scale-110 ${
+                    isFavorited ? 'fill-red-500' : ''
                   }`}
                 />
               </Button>
@@ -153,85 +187,120 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
           </div>
         </div>
 
-        {/* Title and Organization */}
+        {/* Organization Name */}
+        <p className="mb-2 text-sm font-semibold text-gray-600">{organization_name}</p>
+
+        {/* Title - clickable */}
         <a 
           href={application_url} 
           target="_blank" 
           rel="noopener noreferrer"
-          className="block"
+          className="mb-3 block"
         >
-          <h3 className="font-bold text-lg text-gray-900 mb-1 group-hover:text-primary transition-colors line-clamp-2">
+          <h3 className="text-xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-primary line-clamp-2">
             {title}
           </h3>
         </a>
-        <p className="text-sm text-gray-600 font-medium mb-3">{organization_name}</p>
 
-        {/* Description Preview */}
-        <p className="text-sm text-gray-600 mb-4 line-clamp-2">{description}</p>
+        {/* Description */}
+        <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 line-clamp-2">
+          {description}
+        </p>
 
-        {/* Location and Remote */}
-        <div className="flex items-center gap-2 mb-3 text-sm text-gray-600">
-          <MapPin className="h-4 w-4 flex-shrink-0" />
-          <span className="line-clamp-1">{location}</span>
-          {is_remote && (
-            <Badge variant="outline" className="ml-auto text-xs">
-              Remote
-            </Badge>
+        {/* Details Section */}
+        <div className="mb-5 space-y-3 border-y border-gray-100 py-4">
+          {/* Location */}
+          <div className="flex items-center gap-2.5 text-sm text-gray-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100">
+              <MapPin className="h-4 w-4 text-gray-600" />
+            </div>
+            <span className="flex-1 font-medium line-clamp-1">{location}</span>
+            {is_remote && (
+              <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700">
+                Remote
+              </Badge>
+            )}
+          </div>
+
+          {/* Compensation */}
+          {(compensation_type || compensation_amount) && (
+            <div className="flex items-center gap-2.5 text-sm text-gray-700">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50">
+                <DollarSign className="h-4 w-4 text-green-600" />
+              </div>
+              <span className="font-semibold capitalize text-green-700">
+                {compensation_type?.replace('_', ' ')}
+                {compensation_amount && ` • ${compensation_amount}`}
+              </span>
+            </div>
+          )}
+
+          {/* Deadline - Only show if valid date */}
+          {isValidDate ? (
+            <div className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold ${
+              isExpired 
+                ? 'bg-red-50 text-red-700' 
+                : isUrgent 
+                  ? 'bg-amber-50 text-amber-700' 
+                  : 'bg-gray-50 text-gray-700'
+            }`}>
+              <Calendar className="h-4 w-4" />
+              <span className="flex-1">
+                {isExpired ? (
+                  'Deadline passed'
+                ) : isUrgent ? (
+                  <>
+                    {daysUntilDeadline} day{daysUntilDeadline! > 1 ? 's' : ''} left!
+                    {daysUntilDeadline! <= 3 && (
+                      <span className="ml-2 inline-block h-2 w-2 animate-pulse rounded-full bg-amber-500" />
+                    )}
+                  </>
+                ) : (
+                  `Closes ${deadlineDate.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                  })}`
+                )}
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2.5 rounded-lg bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-700">
+              <Calendar className="h-4 w-4" />
+              <span className="flex-1">{application_deadline}</span>
+            </div>
           )}
         </div>
 
-        {/* Compensation */}
-        {compensation_type && (
-          <div className="flex items-center gap-2 mb-3 text-sm">
-            <DollarSign className="h-4 w-4 text-green-600" />
-            <span className="font-medium text-green-700 capitalize">
-              {compensation_type.replace('_', ' ')}
-              {compensation_amount && ` • ${compensation_amount}`}
-            </span>
-          </div>
-        )}
-
-        {/* Deadline */}
-        <div className={`flex items-center gap-2 mb-4 text-sm ${
-          isExpired ? 'text-red-600' : isUrgent ? 'text-orange-600' : 'text-gray-600'
-        }`}>
-          <Calendar className="h-4 w-4 flex-shrink-0" />
-          <span className="font-medium">
-            {isExpired ? (
-              'Deadline passed'
-            ) : isUrgent ? (
-              `${daysUntilDeadline} days left!`
-            ) : (
-              `Deadline: ${new Date(application_deadline).toLocaleDateString()}`
-            )}
-          </span>
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-          <div className="flex items-center gap-3 text-xs text-gray-500">
-            <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3" />
+        {/* Footer: Stats + CTA */}
+        <div className="flex items-center justify-between gap-4">
+          {/* Meta Info */}
+          <div className="flex flex-col gap-1 text-xs text-gray-500">
+            <span className="flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" />
               {formatDistanceToNow(new Date(created_at), { addSuffix: true })}
             </span>
             {views_count !== undefined && (
-              <span className="flex items-center gap-1">
-                👁️ {views_count}
+              <span className="flex items-center gap-1.5">
+                <Eye className="h-3.5 w-3.5" />
+                {views_count.toLocaleString()} views
               </span>
             )}
           </div>
 
-          {/* Apply Now Button */}
+          {/* Apply Button */}
           <a 
             href={application_url} 
             target="_blank" 
             rel="noopener noreferrer"
+            className="group/btn"
           >
             <Button
               size="sm"
-              className="bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white"
+              className={`bg-gradient-to-r ${typeConfig.gradient} font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-105`}
             >
-              Apply Now →
+              Apply Now
+              <ArrowUpRight className="ml-1.5 h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </Button>
           </a>
         </div>

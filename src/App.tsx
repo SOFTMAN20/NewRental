@@ -82,6 +82,7 @@ const Messages = lazy(() => import("./pages/Messages"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Admin = lazy(() => import("./pages/Admin"));
+const ManageOpportunities = lazy(() => import("./pages/opportunities/ManageOpportunities"));
 const SignIn = lazy(() => import("./pages/SignIn"));
 const SignUp = lazy(() => import("./pages/SignUp"));
 const PropertyExample = lazy(() => import("./pages/PropertyExample"));
@@ -102,6 +103,7 @@ const AddMarketplaceListing = lazy(() => import("./pages/AddMarketplaceListing")
 const OpportunitiesIndex = lazy(() => import("./pages/opportunities/OpportunitiesIndex"));
 const OpportunitiesTest = lazy(() => import("./pages/opportunities/OpportunitiesTest"));
 const OpportunityDetail = lazy(() => import("./pages/opportunities/OpportunityDetail"));
+const AddOpportunity = lazy(() => import("./pages/opportunities/AddOpportunity"));
 
 /**
  * REACT QUERY CLIENT CONFIGURATION
@@ -179,6 +181,7 @@ const App = () => (
                 <Route path="/opportunities" element={<OpportunitiesIndex />} />
                 <Route path="/opportunities/:id" element={<OpportunityDetail />} />
                 <Route path="/opportunities-test" element={<OpportunitiesTest />} />
+                <Route path="/add-opportunity" element={<AddOpportunity />} />
 
                 {/* User-specific routes - Njia za mtumiaji */}
                 <Route path="/dashboard" element={<Dashboard />} />
@@ -193,6 +196,7 @@ const App = () => (
 
                 {/* Admin routes - Njia za msimamizi */}
                 <Route path="/admin" element={<Admin />} />
+                <Route path="/admin/opportunities" element={<ManageOpportunities />} />
 
                 {/* Authentication routes - Njia za uthibitisho */}
                 <Route path="/signin" element={<SignIn />} />
