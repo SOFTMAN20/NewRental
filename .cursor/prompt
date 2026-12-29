@@ -1,8 +1,8 @@
-# 🏠 NyumbaLink — Product Requirements Document (PRD)
+# 🏠 wanachuo.com — Product Requirements Document (PRD)
 
 ## 📌 Overview
 
-**NyumbaLink** is a mobile-first web application that connects tenants looking for rental houses with landlords offering properties. The platform allows landlords to list available houses, while tenants can browse, filter, and contact landlords directly via phone. The MVP focuses on simplicity, usability, and mobile responsiveness — with no in-app messaging or payment systems.
+**wanachuo.com** is a mobile-first web application that connects tenants looking for rental houses with landlords offering properties. The platform allows landlords to list available houses, while tenants can browse, filter, and contact landlords directly via phone. The MVP focuses on simplicity, usability, and mobile responsiveness — with no in-app messaging or payment systems.
 
 ## 🎯 Goals
 
@@ -148,4 +148,4 @@ Signup/Login → Dashboard → Add Listing → Upload Photos → Submit → Mana
 
 ## ✅ Summary
 
-NyumbaLink will be a fast, mobile-first platform for connecting tenants with landlords. The MVP emphasizes simplicity: listings, browsing, filtering, and direct calling — without any messaging or payment integrations. The app is designed to scale, with a clean tech stack (React, Tailwind, Supabase), and a clear roadmap for future features like maps, messaging, and premium tools.
+wanachuo.com will be a fast, mobile-first platform for connecting tenants with landlords. The MVP emphasizes simplicity: listings, browsing, filtering, and direct calling — without any messaging or payment integrations. The app is designed to scale, with a clean tech stack (React, Tailwind, Supabase), and a clear roadmap for future features like maps, messaging, and premium tools.

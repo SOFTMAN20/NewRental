@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This document specifies the requirements for transforming NyumbaLink, a general housing platform for Tanzania, into a specialized student housing platform similar to Student.com. The transformed platform will focus exclusively on connecting verified students with verified landlords offering student-appropriate accommodation near universities and colleges in Tanzania. The system will maintain the existing React + TypeScript + Supabase technology stack while adding student-specific features including email domain verification, university-based search, academic year lease periods, student amenities, and room booking capabilities.
+This document specifies the requirements for transforming wanachuo.com, a general housing platform for Tanzania, into a specialized student housing platform similar to Student.com. The transformed platform will focus exclusively on connecting verified students with verified landlords offering student-appropriate accommodation near universities and colleges in Tanzania. The system will maintain the existing React + TypeScript + Supabase technology stack while adding student-specific features including email domain verification, university-based search, academic year lease periods, student amenities, and room booking capabilities.
 
 ## Glossary
 
@@ -97,7 +97,7 @@ This document specifies the requirements for transforming NyumbaLink, a general 
 
 #### Acceptance Criteria
 
-1. THE Student_Housing_Platform SHALL update the branding from "NyumbaLink" to "Student Housing Tanzania" or similar student-focused name
+1. THE Student_Housing_Platform SHALL update the branding from "wanachuo.com" to "Student Housing Tanzania" or similar student-focused name
 2. THE Student_Housing_Platform SHALL use a color scheme appealing to students (modern, vibrant, trustworthy)
 3. WHEN a Student_User visits the homepage, THE Student_Housing_Platform SHALL display a hero section with university-focused messaging (e.g., "Find Your Perfect Student Home Near Campus")
 4. THE Student_Housing_Platform SHALL replace generic property terminology with student-focused language (e.g., "Student Rooms" instead of "Properties")
@@ -166,7 +166,13 @@ This document specifies the requirements for transforming NyumbaLink, a general 
 
 ### Requirement 11: Data Migration and Transformation
 
-**User Story:** As a system administrator, I want to migrate existing NyumbaLink data to the student housing schema, so that we can preserve existing property data where applicable.
+1. THE Database SHALL create new columns in the properties table: room_type, bed_count, gender_restrictions, amenities (JSONB), university_id, distance_from_campus, lease_periods (array), property_type (set to "student_housing")
+2. THE Database SHALL create a new universities table with the schema specified in Requirement 2
+3. THE Database SHALL create a new bookings table with the schema specified in Requirement 8
+4. THE Database SHALL add student-specific fields to the profiles table: university_id, course_of_study, year_of_study, preferred_roommate_gender, budget_range, verification_status
+5. WHERE existing properties can be classified as student-suitable, THE Database SHALL allow manual or admin-flagged migration to student properties
+6. THE Database SHALL maintain backward compatibility by keeping existing property fields intact
+7. THE Student_Housing_Platform SHALL only display properties where property_type = 'student_housing' on the main search interface
 
 #### Acceptance Criteria
 
@@ -306,4 +312,4 @@ This document specifies the requirements for transforming NyumbaLink, a general 
 
 ## Summary
 
-This requirements document specifies the transformation of NyumbaLink into a student-focused housing platform. The system will verify students via university email domains, provide university-based search and filtering, support student-specific room types and lease periods, implement a booking system, and maintain the existing mobile-first React + Supabase architecture. All requirements follow EARS patterns and INCOSE quality rules to ensure clarity, testability, and completeness.
+This requirements document specifies the transformation of wanachuo.com into a student-focused housing platform. The system will verify students via university email domains, provide university-based search and filtering, support student-specific room types and lease periods, implement a booking system, and maintain the existing mobile-first React + Supabase architecture. All requirements follow EARS patterns and INCOSE quality rules to ensure clarity, testability, and completeness.

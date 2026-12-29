@@ -1,4 +1,4 @@
-# 🏠 NyumbaLink— FULL DEVELOPMENT BLUEPRINT  
+# 🏠 wanachuo.com — FULL DEVELOPMENT BLUEPRINT  
 **Tech Stack:** React + Supabase + Tailwind CSS + ShadCN UI + Lucide React  
 **Goal:** Build a full-featured rental management platform where tenants can find and book houses, landlords can list and manage properties, and admins can oversee the system.
 
