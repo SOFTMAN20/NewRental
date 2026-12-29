@@ -10,19 +10,21 @@ import React, { useState, useEffect } from 'react';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import OpportunityCard from '@/components/opportunities/OpportunityCard';
+import OpportunitiesHeroCarousel from '@/components/opportunities/OpportunitiesHeroCarousel';
+import { pickFeatured } from '@/components/opportunities/FeaturedSlideContent';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { 
-  Search, Plus, 
+  Search,
   Briefcase, GraduationCap, Building2, Globe,
-  TrendingUp, Clock
+  TrendingUp
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { OPPORTUNITIES_DATA } from '@/data/opportunities';
 
 // Using centralized opportunities data
 const MOCK_OPPORTUNITIES = OPPORTUNITIES_DATA;
+const featuredOpportunity = pickFeatured(OPPORTUNITIES_DATA);
 
 /*
 // OLD DATA - NOW USING CENTRALIZED FILE
@@ -75,6 +77,17 @@ const OpportunitiesIndex = () => {
     return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
   });
 
+  // Count opportunities per type for the hero slides
+  const typeCounts = MOCK_OPPORTUNITIES.reduce<Record<string, number>>(
+    (acc, o) => ({ ...acc, [o.type]: (acc[o.type] || 0) + 1 }),
+    { all: MOCK_OPPORTUNITIES.length }
+  );
+
+  const handleExplore = (type: string) => {
+    setQuickFilter(type);
+    document.getElementById('opportunities-list')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   // Toggle favorite
   const handleToggleFavorite = (id: string) => {
     if (!user) return;
@@ -87,71 +100,34 @@ const OpportunitiesIndex = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <Navigation />
 
-      {/* Hero Section with Background Image */}
-      <div className="relative bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white pt-20 sm:pt-24 lg:pt-28 pb-12 overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ 
-            backgroundImage: 'url(/images/team1.jpg)',
-            opacity: 0.2
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-purple-900/80 to-pink-900/80" />
-        
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <div className="backdrop-blur-sm bg-white/5 p-6 rounded-2xl border border-white/10">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 flex items-center gap-3 text-white drop-shadow-lg">
-                🎯 Fursa za Kazi na Ufadhili
-              </h1>
-              <p className="text-lg sm:text-xl text-white/95 drop-shadow-md font-medium">
-                Opportunities for Jobs, Scholarships, Internships & Funding
-              </p>
-              <p className="text-sm mt-2 text-white/90 font-semibold bg-white/10 inline-block px-4 py-2 rounded-full backdrop-blur-sm">
-                ✨ {sortedOpportunities.length} opportunities available
-              </p>
-            </div>
-
-            {/* Post Opportunity Button - Disabled */}
-            <Button
-              size="lg"
-              disabled
-              className="bg-gray-400 text-gray-600 cursor-not-allowed opacity-60"
-            >
-              <Plus className="h-5 w-5 mr-2" />
-              Post Opportunity
-            </Button>
-          </div>
-
-          {/* Quick Filter Tabs */}
-          <div className="flex gap-2 sm:gap-3 flex-wrap">
-            {QUICK_FILTERS.map((filter) => {
-              const Icon = filter.icon;
-              return (
-                <Button
-                  key={filter.type}
-                  variant={quickFilter === filter.type ? 'default' : 'secondary'}
-                  onClick={() => setQuickFilter(filter.type)}
-                  className={`rounded-full ${
-                    quickFilter === filter.type
-                      ? 'bg-white text-blue-600 hover:bg-gray-100'
-                      : 'bg-white/20 hover:bg-white/30 text-white'
-                  }`}
-                  size="sm"
-                >
-                  <Icon className="h-4 w-4 mr-2" />
-                  {filter.label}
-                </Button>
-              );
-            })}
-          </div>
+      {/* Hero Carousel */}
+      <OpportunitiesHeroCarousel counts={typeCounts} onExplore={handleExplore} featured={featuredOpportunity}>
+        <div className="flex gap-2 sm:gap-3 flex-wrap" data-testid="opportunities-quick-filters">
+          {QUICK_FILTERS.map((filter) => {
+            const Icon = filter.icon;
+            return (
+              <Button
+                key={filter.type}
+                data-testid={`quick-filter-${filter.type}`}
+                variant={quickFilter === filter.type ? 'default' : 'secondary'}
+                onClick={() => setQuickFilter(filter.type)}
+                className={`rounded-full backdrop-blur-md ${
+                  quickFilter === filter.type
+                    ? 'bg-white text-slate-900 hover:bg-gray-100'
+                    : 'bg-white/15 hover:bg-white/25 text-white border border-white/15'
+                }`}
+                size="sm"
+              >
+                <Icon className="h-4 w-4 mr-2" />
+                {filter.label}
+              </Button>
+            );
+          })}
         </div>
-      </div>
+      </OpportunitiesHeroCarousel>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="opportunities-list" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 scroll-mt-24">
         {/* Search Bar */}
         <div className="mb-6">
           <div className="relative">
