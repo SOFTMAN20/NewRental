@@ -85,7 +85,13 @@ const OpportunitiesIndex = () => {
 
   const handleExplore = (type: string) => {
     setQuickFilter(type);
-    document.getElementById('opportunities-list')?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll to opportunities list with smooth behavior
+    setTimeout(() => {
+      document.getElementById('opportunities-list')?.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
   };
 
   // Toggle favorite
@@ -100,9 +106,10 @@ const OpportunitiesIndex = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <Navigation />
 
-      {/* Hero Carousel */}
-      <OpportunitiesHeroCarousel counts={typeCounts} onExplore={handleExplore} featured={featuredOpportunity}>
-        <div className="flex gap-2 sm:gap-3 flex-wrap" data-testid="opportunities-quick-filters">
+      {/* Hero Carousel with rounded bottom */}
+      <div className="rounded-b-[2rem] sm:rounded-b-[3rem] overflow-hidden">
+        <OpportunitiesHeroCarousel counts={typeCounts} onExplore={handleExplore} featured={featuredOpportunity}>
+          <div className="flex gap-2 sm:gap-3 flex-wrap" data-testid="opportunities-quick-filters">
           {QUICK_FILTERS.map((filter) => {
             const Icon = filter.icon;
             return (
@@ -110,7 +117,16 @@ const OpportunitiesIndex = () => {
                 key={filter.type}
                 data-testid={`quick-filter-${filter.type}`}
                 variant={quickFilter === filter.type ? 'default' : 'secondary'}
-                onClick={() => setQuickFilter(filter.type)}
+                onClick={() => {
+                  setQuickFilter(filter.type);
+                  // Auto-scroll to list when clicking quick filters
+                  setTimeout(() => {
+                    document.getElementById('opportunities-list')?.scrollIntoView({ 
+                      behavior: 'smooth',
+                      block: 'start'
+                    });
+                  }, 100);
+                }}
                 className={`rounded-full backdrop-blur-md ${
                   quickFilter === filter.type
                     ? 'bg-white text-slate-900 hover:bg-gray-100'
@@ -125,6 +141,7 @@ const OpportunitiesIndex = () => {
           })}
         </div>
       </OpportunitiesHeroCarousel>
+      </div>
 
       {/* Main Content */}
       <div id="opportunities-list" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 scroll-mt-24">

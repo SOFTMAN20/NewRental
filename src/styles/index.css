@@ -26,6 +26,24 @@
   animation: fade-in 0.5s ease-out;
 }
 
+/* Marquee animation - text scrolls from right to left */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Definition of the refined design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL for better color manipulation and accessibility.
 */

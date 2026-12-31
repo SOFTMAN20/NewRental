@@ -21,6 +21,8 @@ import { lazy, Suspense, useEffect } from 'react';
 import Navigation from "@/components/layout/Navigation";
 import HeroSection from "@/components/layout/HeroSection";
 import { Link } from 'react-router-dom';
+import { GraduationCap } from 'lucide-react';
+import OpportunitiesTypingAnimation from '@/components/common/OpportunitiesTypingAnimation';
 
 // Lazy load below-the-fold components
 const FeaturedProperties = lazy(() => import("@/components/common/FeaturedProperties"));
@@ -37,14 +39,45 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="min-h-screen bg-white">
       {/* Global navigation - Uongozaji wa kimataifa */}
       <Navigation />
       
-      {/* Hero section wrapper with rounded bottom */}
-      <div className="rounded-b-[2rem] sm:rounded-b-[3rem] overflow-hidden">
-        {/* Compact hero section with search - Sehemu ya utafutaji fupi */}
-        <HeroSection />
+      {/* Hero section wrapper with rounded bottom - positioned to clear navigation */}
+      <div className="relative bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 pb-8 sm:pb-12 lg:pb-16">
+        <div className="rounded-b-[2.5rem] sm:rounded-b-[3.5rem] lg:rounded-b-[5rem] overflow-hidden shadow-2xl mb-6 sm:mb-8 ring-1 ring-black/5">
+          {/* Compact hero section with search - Sehemu ya utafutaji fupi */}
+          <HeroSection />
+        </div>
+        
+        {/* Opportunities CTA - Below Hero (Mobile/Tablet only) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:hidden">
+          <Link
+            to="/opportunities"
+            className="group relative inline-block w-full"
+          >
+            <div className="relative bg-gradient-to-r from-amber-400 to-orange-500 rounded-full px-6 py-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden">
+              {/* Animated background */}
+              <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              {/* Content */}
+              <div className="relative z-10 flex items-center justify-center gap-3">
+                <GraduationCap className="h-5 w-5 text-slate-900" />
+                <span className="text-base font-bold text-slate-900">
+                  Student Opportunities
+                </span>
+                <svg 
+                  className="w-5 h-5 text-slate-900 transform group-hover:translate-x-1 transition-transform duration-300" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </Link>
+        </div>
       </div>
       
       {/* Featured Properties - Only essential content - Nyumba maalum tu */}

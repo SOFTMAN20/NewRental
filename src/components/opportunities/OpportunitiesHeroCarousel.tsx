@@ -101,7 +101,7 @@ const OpportunitiesHeroCarousel = ({ counts, onExplore, featured, children }: Pr
   return (
     <section
       data-testid="opportunities-hero-carousel"
-      className="relative isolate overflow-hidden bg-slate-950 text-white min-h-[560px] sm:min-h-[600px] lg:min-h-[640px]"
+      className="relative isolate overflow-hidden bg-slate-950 text-white min-h-[40vh] sm:min-h-[50vh] lg:min-h-[55vh] rounded-b-[2rem] sm:rounded-b-[3rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -120,7 +120,7 @@ const OpportunitiesHeroCarousel = ({ counts, onExplore, featured, children }: Pr
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-slate-950/10" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-slate-950/90 to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-10 flex flex-col min-h-[inherit]">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 flex flex-col min-h-[inherit]">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.key}
