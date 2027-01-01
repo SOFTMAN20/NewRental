@@ -75,6 +75,7 @@ const Browse = lazy(() => import("./pages/Browse"));
 const PropertyDetail = lazy(() => import("./pages/PropertyDetail"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AddProperty = lazy(() => import("./pages/AddProperty"));
+const ChooseCategory = lazy(() => import("./pages/ChooseCategory"));
 const Favorites = lazy(() => import("./pages/Favorites"));
 const Applications = lazy(() => import("./pages/Applications"));
 const Leads = lazy(() => import("./pages/Leads"));
@@ -102,7 +103,6 @@ const AddMarketplaceListing = lazy(() => import("./pages/AddMarketplaceListing")
 // Opportunities pages
 const OpportunitiesIndex = lazy(() => import("./pages/opportunities/OpportunitiesIndex"));
 const OpportunitiesTest = lazy(() => import("./pages/opportunities/OpportunitiesTest"));
-const OpportunityDetail = lazy(() => import("./pages/opportunities/OpportunityDetail"));
 const AddOpportunity = lazy(() => import("./pages/opportunities/AddOpportunity"));
 
 /**
@@ -179,12 +179,12 @@ const App = () => (
 
                 {/* Opportunities routes - Njia za fursa */}
                 <Route path="/opportunities" element={<OpportunitiesIndex />} />
-                <Route path="/opportunities/:id" element={<OpportunityDetail />} />
                 <Route path="/opportunities-test" element={<OpportunitiesTest />} />
                 <Route path="/add-opportunity" element={<AddOpportunity />} />
 
                 {/* User-specific routes - Njia za mtumiaji */}
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/choose-category" element={<ChooseCategory />} />
                 <Route path="/add-property" element={<AddProperty />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/applications" element={<Applications />} />

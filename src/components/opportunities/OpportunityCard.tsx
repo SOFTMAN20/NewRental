@@ -115,13 +115,19 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
   const isExpired = daysUntilDeadline !== null && daysUntilDeadline < 0;
 
   return (
-    <Card className={`group relative h-full overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
-      is_featured 
-        ? 'border-purple-200 bg-gradient-to-br from-purple-50/50 to-pink-50/50' 
-        : 'border-gray-200 hover:border-gray-300'
-    }`}>
-      {/* Top gradient accent line */}
-      <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${typeConfig.gradient}`} />
+    <a 
+      href={application_url} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="block h-full"
+    >
+      <Card className={`group relative h-full overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl cursor-pointer ${
+        is_featured 
+          ? 'border-purple-200 bg-gradient-to-br from-purple-50/50 to-pink-50/50' 
+          : 'border-gray-200 hover:border-gray-300'
+      }`}>
+        {/* Top gradient accent line */}
+        <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${typeConfig.gradient}`} />
 
       {/* Featured badge */}
       {is_featured && (
@@ -169,6 +175,7 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
                 size="icon"
                 onClick={(e) => {
                   e.preventDefault();
+                  e.stopPropagation();
                   onToggleFavorite(id);
                 }}
                 className={`h-9 w-9 rounded-full transition-all ${
@@ -190,17 +197,10 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
         {/* Organization Name */}
         <p className="mb-2 text-sm font-semibold text-gray-600">{organization_name}</p>
 
-        {/* Title - clickable */}
-        <a 
-          href={application_url} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="mb-3 block"
-        >
-          <h3 className="text-xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-primary line-clamp-2">
-            {title}
-          </h3>
-        </a>
+        {/* Title */}
+        <h3 className="mb-3 text-xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-primary line-clamp-2">
+          {title}
+        </h3>
 
         {/* Description */}
         <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 line-clamp-2">
@@ -289,23 +289,18 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({
           </div>
 
           {/* Apply Button */}
-          <a 
-            href={application_url} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="group/btn"
+          <Button
+            size="sm"
+            className={`bg-gradient-to-r ${typeConfig.gradient} font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-105`}
+            onClick={(e) => e.stopPropagation()}
           >
-            <Button
-              size="sm"
-              className={`bg-gradient-to-r ${typeConfig.gradient} font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-105`}
-            >
-              Apply Now
-              <ArrowUpRight className="ml-1.5 h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-            </Button>
-          </a>
+            Apply Now
+            <ArrowUpRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Button>
         </div>
       </CardContent>
     </Card>
+    </a>
   );
 };
 

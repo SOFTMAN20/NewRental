@@ -11,26 +11,16 @@ import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import OpportunityCard from '@/components/opportunities/OpportunityCard';
 import OpportunitiesHeroCarousel from '@/components/opportunities/OpportunitiesHeroCarousel';
-import { pickFeatured } from '@/components/opportunities/FeaturedSlideContent';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { 
   Search,
   Briefcase, GraduationCap, Building2, Globe,
-  TrendingUp
+  TrendingUp, Loader2
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-import { OPPORTUNITIES_DATA } from '@/data/opportunities';
-
-// Using centralized opportunities data
-const MOCK_OPPORTUNITIES = OPPORTUNITIES_DATA;
-const featuredOpportunity = pickFeatured(OPPORTUNITIES_DATA);
-
-/*
-// OLD DATA - NOW USING CENTRALIZED FILE
-const OLD_MOCK_OPPORTUNITIES = [
-// Data now imported from centralized file
-*/
+import { supabase } from '@/lib/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 const QUICK_FILTERS = [
   { type: 'all', icon: TrendingUp, label: 'All Opportunities', color: 'bg-gray-100 text-gray-700' },
@@ -43,9 +33,43 @@ const QUICK_FILTERS = [
 
 const OpportunitiesIndex = () => {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [quickFilter, setQuickFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [opportunities, setOpportunities] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch opportunities from database
+  useEffect(() => {
+    fetchOpportunities();
+  }, []);
+
+  const fetchOpportunities = async () => {
+    setIsLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('opportunities')
+        .select('*')
+        .or('status.eq.approved,posted_by.eq.' + (user?.id || '00000000-0000-0000-0000-000000000000'))
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      setOpportunities(data || []);
+    } catch (error: any) {
+      console.error('Error fetching opportunities:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to load opportunities',
+        variant: 'destructive',
+      });
+      setOpportunities([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   // Scroll to top on mount
   useEffect(() => {
@@ -53,7 +77,7 @@ const OpportunitiesIndex = () => {
   }, []);
 
   // Filter opportunities
-  const filteredOpportunities = MOCK_OPPORTUNITIES.filter((opp) => {
+  const filteredOpportunities = opportunities.filter((opp) => {
     // Quick filter
     if (quickFilter !== 'all' && opp.type !== quickFilter) return false;
 
@@ -72,15 +96,16 @@ const OpportunitiesIndex = () => {
     return true;
   });
 
-  // Sort by newest
-  const sortedOpportunities = [...filteredOpportunities].sort((a, b) => {
-    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-  });
+  // Already sorted by created_at from query
+  const sortedOpportunities = filteredOpportunities;
+
+  // Featured opportunity from filtered list
+  const featuredOpportunity = sortedOpportunities.find(opp => opp.is_featured) || sortedOpportunities[0];
 
   // Count opportunities per type for the hero slides
-  const typeCounts = MOCK_OPPORTUNITIES.reduce<Record<string, number>>(
+  const typeCounts = opportunities.reduce<Record<string, number>>(
     (acc, o) => ({ ...acc, [o.type]: (acc[o.type] || 0) + 1 }),
-    { all: MOCK_OPPORTUNITIES.length }
+    { all: opportunities.length }
   );
 
   const handleExplore = (type: string) => {
@@ -166,8 +191,14 @@ const OpportunitiesIndex = () => {
           </p>
         </div>
 
-        {/* Opportunities Grid */}
-        {sortedOpportunities.length > 0 ? (
+        {/* Loading State */}
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-16">
+            <Loader2 className="h-12 w-12 text-purple-500 animate-spin mb-4" />
+            <p className="text-gray-600">Loading opportunities...</p>
+          </div>
+        ) : sortedOpportunities.length > 0 ? (
+          /* Opportunities Grid */
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {sortedOpportunities.map((opportunity) => (
               <OpportunityCard

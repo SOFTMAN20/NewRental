@@ -1013,7 +1013,7 @@ const Dashboard = () => {
 
             {/* Quick Actions */}
             <QuickActions
-              onAddProperty={() => navigate('/add-property')}
+              onAddProperty={() => navigate('/choose-category')}
               onEditProfile={() => updateUIState({ showProfileDialog: true })}
               onShowHelp={() => updateUIState({ showHelpDialog: true })}
               isNewUser={uiState.isNewUser}
@@ -1034,7 +1034,7 @@ const Dashboard = () => {
               onViewModeChange={(mode) => updateUIState({ viewMode: mode })}
               onEditProperty={handleEditProperty}
               onDeleteProperty={handleDeleteProperty}
-              onAddProperty={() => navigate('/add-property')}
+              onAddProperty={() => navigate('/choose-category')}
               onToggleAvailability={handleToggleAvailability}
             />
 

@@ -44,14 +44,14 @@ const Index = () => {
       <Navigation />
       
       {/* Hero section wrapper with rounded bottom - positioned to clear navigation */}
-      <div className="relative bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 pb-8 sm:pb-12 lg:pb-16">
-        <div className="rounded-b-[2.5rem] sm:rounded-b-[3.5rem] lg:rounded-b-[5rem] overflow-hidden shadow-2xl mb-6 sm:mb-8 ring-1 ring-black/5">
+      <div className="relative bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 pb-6 sm:pb-8">
+        <div className="rounded-b-[2.5rem] sm:rounded-b-[3.5rem] lg:rounded-b-[5rem] overflow-hidden shadow-2xl ring-1 ring-black/5">
           {/* Compact hero section with search - Sehemu ya utafutaji fupi */}
           <HeroSection />
         </div>
         
         {/* Opportunities CTA - Below Hero (Mobile/Tablet only) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:hidden pt-6 pb-2">
           <Link
             to="/opportunities"
             className="group relative inline-block w-full"

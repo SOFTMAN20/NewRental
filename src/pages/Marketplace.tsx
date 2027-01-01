@@ -52,12 +52,40 @@ interface FilterState {
   sortBy: string;
 }
 
-// Category icons mapping - Main categories
+// Category icons mapping - Updated for new simple categories
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   'Furniture': <Sofa className="h-5 w-5" />,
-  'Home Utensils': <UtensilsCrossed className="h-5 w-5" />,
-  'Gas': <Package className="h-5 w-5" />,
-  'Mattress': <Bed className="h-5 w-5" />,
+  'Samani': <Sofa className="h-5 w-5" />,
+  'Beds & Mattresses': <Bed className="h-5 w-5" />,
+  'Vitanda na Godoro': <Bed className="h-5 w-5" />,
+  'Kitchen & Cooking': <UtensilsCrossed className="h-5 w-5" />,
+  'Jiko na Vyakula': <UtensilsCrossed className="h-5 w-5" />,
+  'Books & Stationery': <BookOpen className="h-5 w-5" />,
+  'Vitabu na Vifaa': <BookOpen className="h-5 w-5" />,
+  'Electronics': <Laptop className="h-5 w-5" />,
+  'Elektroniki': <Laptop className="h-5 w-5" />,
+  'Clothing & Fashion': <Shirt className="h-5 w-5" />,
+  'Nguo na Mitindo': <Shirt className="h-5 w-5" />,
+  'Sports & Fitness': <Dumbbell className="h-5 w-5" />,
+  'Michezo na Afya': <Dumbbell className="h-5 w-5" />,
+  'Other Items': <Package className="h-5 w-5" />,
+  'Vitu Vingine': <Package className="h-5 w-5" />,
+};
+
+// Category colors for badges
+const CATEGORY_COLORS: Record<string, string> = {
+  'Electronics': 'bg-indigo-100 text-indigo-700 border-indigo-200',
+  'Furniture & Beds': 'bg-blue-100 text-blue-700 border-blue-200',
+  'Furniture': 'bg-blue-100 text-blue-700 border-blue-200',
+  'Books & Stationery': 'bg-green-100 text-green-700 border-green-200',
+  'Clothing & Fashion': 'bg-pink-100 text-pink-700 border-pink-200',
+  'Cosmetics & Beauty': 'bg-purple-100 text-purple-700 border-purple-200',
+  'Other Items': 'bg-gray-100 text-gray-700 border-gray-200',
+  
+  // Old categories (for backward compatibility)
+  'Beds & Mattresses': 'bg-purple-100 text-purple-700 border-purple-200',
+  'Kitchen & Cooking': 'bg-orange-100 text-orange-700 border-orange-200',
+  'Sports & Fitness': 'bg-red-100 text-red-700 border-red-200',
 };
 
 const Marketplace = () => {
@@ -75,8 +103,9 @@ const Marketplace = () => {
   });
 
   const [listings, setListings] = useState<MarketplaceListing[]>([]);
-  const [categories, setCategories] = useState<Database['public']['Tables']['marketplace_categories']['Row']>([]);
-  const [subcategories, setSubcategories] = useState<Database['public']['Tables']['marketplace_categories']['Row']>([]);
+  const [categories, setCategories] = useState<Database['public']['Tables']['marketplace_categories']['Row'][]>([]);
+  const [subcategories, setSubcategories] = useState<Database['public']['Tables']['marketplace_categories']['Row'][]>([]);
+  const [selectedMainCategory, setSelectedMainCategory] = useState<string>('all');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
@@ -317,91 +346,69 @@ const Marketplace = () => {
     return [...userListings, ...defaultMockListings];
   };
 
-  // Fetch categories - Filter to only show Furniture, Home Utensils, and Gas
+  // Fetch all categories from database (main + subcategories)
   useEffect(() => {
     const fetchCategories = async () => {
-      // Fetch main categories (Furniture, Home Utensils, Gas)
+      // Fetch main categories (no parent)
       const { data: mainCats, error: mainError } = await supabase
         .from('marketplace_categories')
         .select('*')
-        .in('slug', ['furniture', 'home-utensils', 'gas', 'mattress'])
         .is('parent_id', null)
         .order('display_order');
 
       if (!mainError && mainCats) {
-        // Add mock Mattress category if not in database
-        const hasMattress = mainCats.some(c => c.slug === 'mattress');
-        if (!hasMattress) {
-          const mockMattress = {
-            id: 'mattress',
-            name: 'Mattress',
-            name_sw: 'Godoro',
-            slug: 'mattress',
-            icon: 'bed',
-            parent_id: null,
-            display_order: 4,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-          };
-          setCategories([...mainCats, mockMattress]);
-        } else {
-          setCategories(mainCats);
-        }
-        
-        // Fetch furniture subcategories
-        const furnitureCategory = mainCats.find(c => c.slug === 'furniture');
-        if (furnitureCategory) {
-          const { data: subCats, error: subError } = await supabase
-            .from('marketplace_categories')
-            .select('*')
-            .eq('parent_id', furnitureCategory.id)
-            .order('display_order');
-          
-          if (!subError && subCats) {
-            setSubcategories(subCats);
-          }
-        }
+        setCategories(mainCats);
+      }
+
+      // Fetch all subcategories
+      const { data: subCats, error: subError } = await supabase
+        .from('marketplace_categories')
+        .select('*')
+        .not('parent_id', 'is', null)
+        .order('parent_id, display_order');
+
+      if (!subError && subCats) {
+        setSubcategories(subCats);
       }
     };
 
     fetchCategories();
   }, []);
 
-  // Fetch listings and combine with mock data
+  // Get subcategories for selected main category
+  const getSubcategoriesForMain = (mainCategoryId: string) => {
+    return subcategories.filter(sub => sub.parent_id === mainCategoryId);
+  };
+
+  // Fetch listings from database
   useEffect(() => {
     const fetchListings = async () => {
       setIsLoading(true);
       
-      // TEMPORARILY USING MOCK DATA ONLY - Database fetch commented out
-      // TODO: Uncomment when database is ready
-      
-      /* 
-      let query = supabase
-        .from('marketplace_listings')
-        .select(`
-          *,
-          category:marketplace_categories(*)
-        `)
-        .eq('status', 'active');
+      try {
+        let query = supabase
+          .from('marketplace_listings')
+          .select(`
+            *,
+            category:marketplace_categories(*)
+          `)
+          .eq('status', 'active')
+          .order('created_at', { ascending: false });
 
-      const { data, error } = await query;
+        const { data, error } = await query;
 
-      // Combine real listings with mock data
-      const mockData = getMockListings();
-      if (!error && data) {
-        // Real data comes first, then mock data
-        setListings([...data, ...mockData]);
-      } else {
-        // If error or no data, just show mock data
-        setListings(mockData);
+        if (error) {
+          console.error('Error fetching listings:', error);
+          setListings([]);
+        } else {
+          setListings(data || []);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        setListings([]);
+      } finally {
+        setIsLoading(false);
       }
-      */
-      
-      // Use mock data only for now
-      const mockData = getMockListings();
-      setListings(mockData);
-      
-      setIsLoading(false);
     };
 
     fetchListings();
@@ -438,11 +445,25 @@ const Marketplace = () => {
       }
     }
 
-    // Category filter
+    // Category filter - supports both main categories and subcategories
     if (filters.category && filters.category !== 'all') {
-      if (listing.category_id !== filters.category) {
-        return false;
+      // Direct match with listing's category
+      if (listing.category_id === filters.category) {
+        return true;
       }
+      
+      // Check if filter is a main category - then show all subcategories
+      const isMainCategory = categories.find(c => c.id === filters.category);
+      if (isMainCategory) {
+        // Check if listing's category is a subcategory of this main category
+        const listingCategory = subcategories.find(sc => sc.id === listing.category_id);
+        if (listingCategory && listingCategory.parent_id === filters.category) {
+          return true;
+        }
+      }
+      
+      // If no match found, filter out
+      return false;
     }
 
     // Condition filter
@@ -574,28 +595,73 @@ const Marketplace = () => {
             </Link>
           </div>
 
-          {/* Category Filters */}
-          <div className="flex flex-wrap gap-2 sm:gap-3">
-            <Button
-              variant={filters.category === 'all' ? 'default' : 'outline'}
-              onClick={() => setFilters({ ...filters, category: 'all' })}
-              className="rounded-full"
-              size="sm"
-            >
-              All Items
-            </Button>
-            {categories.map((category) => (
+          {/* Main Category Filters - Improved with colors and better spacing */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
               <Button
-                key={category.id}
-                variant={filters.category === category.slug ? 'default' : 'outline'}
-                onClick={() => setFilters({ ...filters, category: category.slug })}
-                className="rounded-full flex items-center gap-1.5"
+                variant={selectedMainCategory === 'all' ? 'default' : 'outline'}
+                onClick={() => {
+                  setSelectedMainCategory('all');
+                  setFilters({ ...filters, category: 'all' });
+                }}
+                className="rounded-full h-9 px-4"
                 size="sm"
               >
-                {CATEGORY_ICONS[category.name]}
-                <span>{category.name}</span>
+                All Items
               </Button>
-            ))}
+              {categories.map((category) => {
+                const isActive = selectedMainCategory === category.id;
+                const colorClass = CATEGORY_COLORS[category.name] || 'bg-gray-100 text-gray-700';
+                
+                return (
+                  <Button
+                    key={category.id}
+                    variant={isActive ? 'default' : 'outline'}
+                    onClick={() => {
+                      setSelectedMainCategory(category.id);
+                      setFilters({ ...filters, category: category.id });
+                    }}
+                    className={`rounded-full h-9 px-4 flex items-center gap-1.5 transition-all duration-200 ${
+                      !isActive ? `${colorClass} border hover:scale-105` : ''
+                    }`}
+                    size="sm"
+                  >
+                    <span className="text-base">{category.icon}</span>
+                    <span className="font-medium">{category.name}</span>
+                  </Button>
+                );
+              })}
+            </div>
+
+            {/* Subcategory Pills - Show when main category selected */}
+            {selectedMainCategory !== 'all' && getSubcategoriesForMain(selectedMainCategory).length > 0 && (
+              <div className="flex flex-wrap gap-2 pl-4 border-l-2 border-gray-200">
+                <Button
+                  variant={filters.category === categories.find(c => c.id === selectedMainCategory)?.id ? 'default' : 'ghost'}
+                  onClick={() => {
+                    const mainCat = categories.find(c => c.id === selectedMainCategory);
+                    if (mainCat) {
+                      setFilters({ ...filters, category: mainCat.id });
+                    }
+                  }}
+                  className="rounded-full h-8 px-3 text-sm"
+                  size="sm"
+                >
+                  All {categories.find(c => c.id === selectedMainCategory)?.name}
+                </Button>
+                {getSubcategoriesForMain(selectedMainCategory).map((subcat) => (
+                  <Button
+                    key={subcat.id}
+                    variant={filters.category === subcat.id ? 'default' : 'ghost'}
+                    onClick={() => setFilters({ ...filters, category: subcat.id })}
+                    className="rounded-full h-8 px-3 text-sm hover:bg-gray-100"
+                    size="sm"
+                  >
+                    {subcat.name}
+                  </Button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

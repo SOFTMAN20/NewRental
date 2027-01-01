@@ -1,0 +1,87 @@
+-- Import top government & featured opportunities
+
+INSERT INTO opportunities (
+  title, type, organization_name, organization_logo, location, is_remote,
+  compensation_type, compensation_amount, application_deadline, description,
+  application_url, status, is_active, is_featured
+) VALUES 
+(
+  'Government Paid Apprenticeship Programme 2027',
+  'internship',
+  'Government of Tanzania',
+  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200',
+  'Tanzania (Nationwide)',
+  false,
+  'paid',
+  'Government stipend',
+  '2027-12-31',
+  '10,000 paid apprenticeship positions annually across government institutions. Funded by government investment returns.',
+  'https://jamiihunt.mawasiliano.go.tz',
+  'approved',
+  true,
+  true
+),
+(
+  'Mastercard Foundation Scholars Program 2027',
+  'scholarship',
+  'Mastercard Foundation',
+  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=200',
+  'Various African Universities',
+  false,
+  'full_scholarship',
+  'Full tuition + living stipend',
+  '2027-10-31',
+  'Comprehensive scholarship for academically talented African students covering tuition, accommodation, books, and mentorship.',
+  'https://mastercardfdn.org/all/scholars/',
+  'approved',
+  true,
+  true
+),
+(
+  'Google for Startups Accelerator Africa',
+  'grant',
+  'Google for Startups',
+  'https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=200',
+  'Pan-African (Remote + In-person)',
+  true,
+  'paid',
+  'Equity-free + $100,000 Google Cloud credits',
+  '2027-06-30',
+  '3-month hybrid accelerator for AI-driven growth-stage startups. Access to Google AI tools and mentorship.',
+  'https://startup.google.com/programs/accelerator/africa/',
+  'approved',
+  true,
+  true
+),
+(
+  'WWF Youth Conservation Internship',
+  'field_opportunity',
+  'WWF Tanzania',
+  'https://images.unsplash.com/photo-1497752531616-c3afd37a87ff?w=200',
+  'Iringa / Masasi',
+  false,
+  'stipend',
+  'TZS 400,000/month',
+  '2027-03-10',
+  'Conservation internship for young Tanzanians aged 18-30. Work on environmental education and community outreach.',
+  'https://www.wwf.or.tz',
+  'approved',
+  true,
+  false
+),
+(
+  'MEXT Japanese Government Scholarship 2027',
+  'scholarship',
+  'Embassy of Japan in Tanzania',
+  'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=200',
+  'Japan (Various Universities)',
+  false,
+  'full_scholarship',
+  'Full funding + monthly allowance + airfare',
+  '2027-03-15',
+  'Fully funded scholarship for Tanzanian nationals to study in Japan. Covers tuition, accommodation, and return airfare.',
+  'https://www.tz.emb-japan.go.jp',
+  'approved',
+  true,
+  false
+);

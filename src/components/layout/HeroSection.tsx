@@ -148,32 +148,27 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/50" />
 
       <div className="relative max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 w-full py-8 sm:py-12 pt-20 sm:pt-24 lg:pt-28">
-        {/* Desktop Layout: Content on left, Opportunities CTA on right */}
-        <div className="lg:grid lg:grid-cols-[1fr,auto] lg:gap-8 lg:items-start">
-          
-          {/* Left side: Main content (existing) */}
-          <div>
-            {/* Main Hero Content - Maudhui makuu ya kishujaa */}
-            <div className="text-left mb-6 sm:mb-8 lg:mb-10">
-              {/* Primary headline - Kichwa kikuu */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-1 sm:mb-2 lg:mb-3 leading-tight">
-                Search, explore and
-                <span className="block">
-                  book your{' '}
-                  <span className="relative inline-block text-yellow-300">
-                    room!
-                    <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 10" preserveAspectRatio="none">
-                      <path d="M0,7 Q50,3 100,7 T200,7" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
-                    </svg>
-                  </span>
-                </span>
-              </h1>
-            </div>
+        {/* Main Hero Content - Maudhui makuu ya kishujaa */}
+        <div className="text-left mb-6 sm:mb-8 lg:mb-10">
+          {/* Primary headline - Kichwa kikuu */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-1 sm:mb-2 lg:mb-3 leading-tight">
+            Search, explore and
+            <span className="block">
+              book your{' '}
+              <span className="relative inline-block text-yellow-300">
+                room!
+                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 10" preserveAspectRatio="none">
+                  <path d="M0,7 Q50,3 100,7 T200,7" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
+                </svg>
+              </span>
+            </span>
+          </h1>
+        </div>
 
-            {/* Search Bar with Location Button (Left) + Search Button (Right) */}
-            <div className="max-w-2xl mb-6 sm:mb-8 px-0">
-              {/* Search Bar Container */}
-              <div className="relative border-2 border-gray-300 rounded-full hover:border-primary/50 transition-colors duration-200 focus-within:border-primary shadow-2xl bg-white flex items-center">
+        {/* Search Bar with Location Button (Left) + Search Button (Right) */}
+        <div className="max-w-2xl mb-6 sm:mb-8 px-0">
+          {/* Search Bar Container */}
+          <div className="relative border-2 border-gray-300 rounded-full hover:border-primary/50 transition-colors duration-200 focus-within:border-primary shadow-2xl bg-white flex items-center">
                 {/* Location/College Button (Left Side) */}
                 <button
                   type="button"
@@ -308,8 +303,6 @@ const HeroSection = () => {
                 </div>
               </div>
             </Link>
-          </div>
-        </div>
           </div>
         </div>
       </div>

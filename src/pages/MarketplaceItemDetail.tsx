@@ -64,372 +64,6 @@ const MarketplaceItemDetail = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Mock data matching the marketplace page
-  const getMockListing = (itemId: string): MarketplaceListing | null => {
-    // First, check if it's a localStorage listing
-    try {
-      const localStorageListings = localStorage.getItem('marketplace_listings');
-      if (localStorageListings) {
-        const userListings = JSON.parse(localStorageListings);
-        const userListing = userListings.find((item: any) => item.id === itemId);
-        if (userListing) {
-          return {
-            ...userListing,
-            seller: {
-              id: userListing.seller_id,
-              name: userListing.seller_name || 'Anonymous',
-              email: userListing.seller_email || '',
-              phone: '+255722429317',
-              university: 'Mbeya University of Science and Technology'
-            }
-          };
-        }
-      }
-    } catch (error) {
-      console.error('Error reading localStorage:', error);
-    }
-
-    // If not in localStorage, return default mock listings with real product images
-    const mockListings: Record<string, MarketplaceListing> = {
-      'mock-1': {
-        id: 'mock-1',
-        title: 'Kitanda cha Mbao - Wooden Bed Frame',
-        description: 'Beautiful wooden bed frame, solid construction. Perfect for student rooms. Strong and durable.\n\nFeatures:\n- Solid wood construction\n- Strong and sturdy design\n- Easy to assemble\n- Good quality finish\n- Spacious sleeping area\n\nSelling because I\'m graduating. Great condition and ready for new owner!',
-        price: 220000,
-        condition: 'good',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kitanda cha mbao.jpeg'],
-        seller_id: 'mock-user',
-        status: 'active',
-        is_sold: false,
-        views_count: 89,
-        created_at: '2026-10-28T10:00:00.000Z',
-        updated_at: '2026-10-28T10:00:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user',
-          name: 'John Kimaro',
-          email: 'john.kimaro@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-2': {
-        id: 'mock-2',
-        title: 'Kitanda 5×6 - Bed Frame Only',
-        description: 'Quality 5×6 feet bed frame. Strong wooden construction. Bed frame only - no mattress included.\n\n💰 PRICING:\n• Regular Price: TZS 450,000\n• Special Price: TZS 400,000 ✨\n• Save: TZS 50,000!\n\n📏 SPECIFICATIONS:\n• Size: 5 feet × 6 feet\n• Bed frame only (mattress NOT included)\n• Strong wooden construction\n• Modern design\n• Like new condition\n\n⚠️ STATUS:\n• Kazi inafanyika (Work in progress)\n• Will be ready soon\n• Reserve now at special price!\n\nPerfect for those who already have a mattress. High quality craftsmanship.',
-        price: 400000,
-        condition: 'like_new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kitanda.jpeg'],
-        seller_id: 'mock-user-2',
-        status: 'active',
-        is_sold: false,
-        views_count: 124,
-        created_at: '2026-10-27T14:30:00.000Z',
-        updated_at: '2026-10-27T14:30:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-2',
-          name: 'Mary Juma',
-          email: 'mary.juma@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-3': {
-        id: 'mock-3',
-        title: 'Kitanda - Bed Frame 5×6 & 4×6',
-        description: 'Quality bed frames available in two sizes. Choose what fits your room best!\n\n💰 PRICING BY SIZE:\n• 5 feet × 6 feet: TZS 250,000\n• 4 feet × 6 feet: TZS 200,000\n\n✨ FEATURES:\n• Space-saving design\n• Strong frame\n• Easy to move\n• Perfect for student rooms\n• Like new condition\n• Well maintained\n\n📏 SIZE OPTIONS:\n• Large (5×6): Extra space and comfort\n• Standard (4×6): Ideal for hostels\n\nGreat value for money. Both sizes available - contact seller to specify!',
-        price: 200000,
-        condition: 'like_new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kitanda 250k.jpeg'],
-        seller_id: 'mock-user-3',
-        status: 'active',
-        is_sold: false,
-        views_count: 67,
-        created_at: '2026-10-26T09:15:00.000Z',
-        updated_at: '2026-10-26T09:15:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-3',
-          name: 'Peter Mwakasege',
-          email: 'peter.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-4': {
-        id: 'mock-4',
-        title: 'Meza na Kiti - Study Desk with Chair',
-        description: 'Complete study set with desk and matching chair. Perfect for studying and assignments.\n\nIncludes:\n- Spacious study desk\n- Comfortable chair\n- Drawer for storage\n- Sturdy construction\n- Good working condition\n\nEssential for every student. Selling because graduating!',
-        price: 95000,
-        condition: 'good',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/meza na kiti.jpeg'],
-        seller_id: 'mock-user-4',
-        status: 'active',
-        is_sold: false,
-        views_count: 156,
-        created_at: '2026-10-25T16:45:00.000Z',
-        updated_at: '2026-10-25T16:45:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-4',
-          name: 'Grace Mollel',
-          email: 'grace.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-5': {
-        id: 'mock-5',
-        title: 'Meza ya Gas 80k - Gas Cooker Table',
-        description: 'Sturdy gas cooker table with storage space. Perfect for student kitchens. Good quality build.\n\nFeatures:\n- Storage compartment\n- Heat resistant surface\n- Strong metal frame\n- Easy to clean\n- Perfect height for cooking\n\nMakes cooking easier and safer. Great condition!',
-        price: 80000,
-        condition: 'good',
-        category_id: 'gas',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/meza ya gas 80k.jpeg'],
-        seller_id: 'mock-user-5',
-        status: 'active',
-        is_sold: false,
-        views_count: 78,
-        created_at: '2026-10-24T11:20:00.000Z',
-        updated_at: '2026-10-24T11:20:00.000Z',
-        category: { id: 'gas', name: 'Gas', name_sw: 'Gesi', slug: 'gas', icon: 'package', parent_id: null, display_order: 3, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-5',
-          name: 'Hassan Mwinyi',
-          email: 'hassan.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-6': {
-        id: 'mock-6',
-        title: 'Meza ya Gesi 45k - Small Gas Table',
-        description: 'Compact gas table perfect for small spaces. Affordable and functional for student needs.\n\nFeatures:\n- Space-saving design\n- Stable and sturdy\n- Perfect for small kitchens\n- Good condition\n- Easy to move\n\nAffordable solution for student cooking. Still in good working condition!',
-        price: 70000,
-        condition: 'fair',
-        category_id: 'gas',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/45k meza ya gesi.jpeg'],
-        seller_id: 'mock-user-6',
-        status: 'active',
-        is_sold: false,
-        views_count: 92,
-        created_at: '2026-10-23T13:00:00.000Z',
-        updated_at: '2026-10-23T13:00:00.000Z',
-        category: { id: 'gas', name: 'Gas', name_sw: 'Gesi', slug: 'gas', icon: 'package', parent_id: null, display_order: 3, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-6',
-          name: 'Sarah Kombe',
-          email: 'sarah.k@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-7': {
-        id: 'mock-7',
-        title: 'Kabati - Large Wardrobe',
-        description: 'Spacious wooden wardrobe with multiple compartments. Great for organizing clothes and belongings.\n\nFeatures:\n- Multiple shelves\n- Hanging space\n- Solid wood construction\n- Large storage capacity\n- Good condition\n\nPerfect for keeping your room organized!',
-        price: 260000,
-        condition: 'good',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kabati.jpeg'],
-        seller_id: 'mock-user-7',
-        status: 'active',
-        is_sold: false,
-        views_count: 103,
-        created_at: '2026-10-22T08:30:00.000Z',
-        updated_at: '2026-10-22T08:30:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-7',
-          name: 'James Nkya',
-          email: 'james.n@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-8': {
-        id: 'mock-8',
-        title: 'Kabati 260k - Premium Wardrobe',
-        description: 'High-quality wardrobe with excellent storage capacity. Solid wood construction. Like new condition.\n\nFeatures:\n- Premium wood material\n- Multiple compartments\n- Large hanging space\n- Drawer storage\n- Excellent condition\n\nPerfect for organizing all your belongings!',
-        price: 260000,
-        condition: 'like_new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kabati260.jpeg'],
-        seller_id: 'mock-user-8',
-        status: 'active',
-        is_sold: false,
-        views_count: 45,
-        created_at: '2026-10-21T15:45:00.000Z',
-        updated_at: '2026-10-21T15:45:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-8',
-          name: 'Lucy Mwita',
-          email: 'lucy.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-9': {
-        id: 'mock-9',
-        title: 'Skeleton ya Nguo - Clothes Rack',
-        description: 'Portable clothes hanger rack. Easy to assemble and move. Perfect for hostels without closets.\n\nFeatures:\n- Easy assembly\n- Portable design\n- Multiple hanging bars\n- Stable base\n- Good for small spaces\n\nAffordable solution for hanging clothes!',
-        price: 75000,
-        condition: 'good',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/skeleton ya nguo.jpeg'],
-        seller_id: 'mock-user-9',
-        status: 'active',
-        is_sold: false,
-        views_count: 71,
-        created_at: '2026-10-20T10:15:00.000Z',
-        updated_at: '2026-10-20T10:15:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-9',
-          name: 'Daniel Lema',
-          email: 'daniel.l@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-10': {
-        id: 'mock-10',
-        title: 'Kuekea Viatu - Shoe Rack',
-        description: 'Multi-tier shoe rack with good capacity. Keep your room organized. Sturdy metal construction.\n\nFeatures:\n- Multiple tiers\n- Metal frame\n- Holds many pairs of shoes\n- Easy to assemble\n- Space-saving design\n\nKeep your shoes organized and accessible!',
-        price: 70000,
-        condition: 'good',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/kuekea viatu.jpeg'],
-        seller_id: 'mock-user-10',
-        status: 'active',
-        is_sold: false,
-        views_count: 58,
-        created_at: '2026-10-19T12:00:00.000Z',
-        updated_at: '2026-10-19T12:00:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-10',
-          name: 'Amina Juma',
-          email: 'amina.j@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-11': {
-        id: 'mock-11',
-        title: 'Bed Frame - 5×6 & 4×6 Sizes Available',
-        description: 'Quality bed frames in two sizes. Perfect for student rooms and hostels!\n\n💰 PRICING BY SIZE:\n• 5 feet × 6 feet: TZS 210,000\n• 4 feet × 6 feet: TZS 160,000\n\n✨ FEATURES:\n• Strong construction\n• Durable materials\n• Modern design\n• Easy to assemble\n• Smooth finish\n• Long-lasting\n\n📏 SIZE OPTIONS:\n• Large (5×6): Spacious for couples or extra room\n• Standard (4×6): Perfect for single students\n\nBoth sizes in stock. Contact seller to specify your preferred size.',
-        price: 160000,
-        condition: 'new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/160.jpeg'],
-        seller_id: 'mock-user-11',
-        status: 'active',
-        is_sold: false,
-        views_count: 134,
-        created_at: '2026-10-18T14:30:00.000Z',
-        updated_at: '2026-10-18T14:30:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-11',
-          name: 'Emmanuel Mbwana',
-          email: 'emma.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-12': {
-        id: 'mock-12',
-        title: 'Gas Cylinders - Mnjis, Ogas, Taifa & Orxy Available',
-        description: 'Quality gas cylinders available with competitive prices. Choose your preferred brand!\n\n💰 COMPLETE PACKAGES (Cylinder + Regulator + Accessories):\n• Mnjis Gas: TZS 45,000\n• Ogas Gas: TZS 50,000\n• Taifa Gas: TZS 50,000\n• Orxy Gas: TZS 60,000\n\n🔄 REFILL ONLY:\n• Mnjis: TZS 27,000\n• Ogas: TZS 27,000\n• Taifa: TZS 27,000\n• Orxy: TZS 28,000\n\nAll cylinders are 6kg capacity, perfect for student cooking. Complete packages include regulator, pipe, and safety valve. Safe and reliable brands trusted by students.',
-        price: 45000,
-        condition: 'new',
-        category_id: 'gas',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/gas.jpeg'],
-        seller_id: 'mock-user-12',
-        status: 'active',
-        is_sold: false,
-        views_count: 98,
-        created_at: '2026-10-17T09:00:00.000Z',
-        updated_at: '2026-10-17T09:00:00.000Z',
-        category: { id: 'gas', name: 'Gas', name_sw: 'Gesi', slug: 'gas', icon: 'package', parent_id: null, display_order: 3, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-12',
-          name: 'Joseph Mlunde',
-          email: 'joseph.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      },
-      'mock-13': {
-        id: 'mock-13',
-        title: 'Wooden Bed Frame - 5×6 & 4×6 Available',
-        description: 'Quality wooden bed frames in two sizes. Choose the size that fits your room!\n\n💰 PRICING BY SIZE:\n• 5 feet × 6 feet: TZS 380,000\n• 4 feet × 6 feet: TZS 280,000\n\n✨ FEATURES:\n• Solid wood construction\n• Strong and durable\n• Modern design\n• Easy assembly\n• Smooth finish\n• Long-lasting quality\n\n📏 SIZE OPTIONS:\n• Large (5×6): Perfect for couples or spacious rooms\n• Standard (4×6): Ideal for single rooms and hostels\n\nBoth sizes available. Contact seller to specify your preferred size when ordering.',
-        price: 280000,
-        condition: 'new',
-        category_id: 'furniture',
-        location: 'MUST, Mbeya',
-        images: ['/images/market image/bed.jpeg'],
-        seller_id: 'mock-user-13',
-        status: 'active',
-        is_sold: false,
-        views_count: 76,
-        created_at: '2026-10-16T11:00:00.000Z',
-        updated_at: '2026-10-16T11:00:00.000Z',
-        category: { id: 'furniture', name: 'Furniture', name_sw: 'Samani', slug: 'furniture', icon: 'sofa', parent_id: null, display_order: 1, created_at: '', updated_at: '' },
-        seller: {
-          id: 'mock-user-13',
-          name: 'Ibrahim Msangi',
-          email: 'ibrahim.m@example.com',
-          phone: '+255722429317',
-          university: 'Mbeya University of Science and Technology'
-        }
-      }
-    };
-
-    return mockListings[itemId] || null;
-  };
-
-  // Get related mock items (same category)
-  const getMockRelatedItems = (categoryId: string, excludeId: string): MarketplaceListing[] => {
-    const allMockItems = [
-      getMockListing('mock-1'),
-      getMockListing('mock-2'),
-      getMockListing('mock-3'),
-      getMockListing('mock-4'),
-      getMockListing('mock-5'),
-      getMockListing('mock-6'),
-      getMockListing('mock-7'),
-      getMockListing('mock-8'),
-      getMockListing('mock-9'),
-      getMockListing('mock-10'),
-      getMockListing('mock-11'),
-      getMockListing('mock-12'),
-      getMockListing('mock-13'),
-    ].filter((item): item is MarketplaceListing => item !== null);
-
-    return allMockItems
-      .filter(item => item.category_id === categoryId && item.id !== excludeId)
-      .slice(0, 4);
-  };
 
   // State management
   const [listing, setListing] = useState<MarketplaceListing | null>(null);
@@ -444,17 +78,13 @@ const MarketplaceItemDetail = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Fetch listing details - USING MOCK DATA FOR NOW
+  // Fetch listing details from database
   useEffect(() => {
     const fetchListing = async () => {
       if (!id) return;
 
       setIsLoading(true);
       
-      // TEMPORARILY USING MOCK DATA - Database fetch commented out
-      // TODO: Uncomment when database is ready
-      
-      /*
       try {
         // Fetch listing with category
         const { data: listingData, error: listingError } = await supabase
@@ -466,7 +96,12 @@ const MarketplaceItemDetail = () => {
           .eq('id', id)
           .single();
 
-        if (listingError) throw listingError;
+        if (listingError) {
+          console.error('Error fetching listing:', listingError);
+          setListing(null);
+          setIsLoading(false);
+          return;
+        }
 
         if (listingData) {
           // Fetch seller info from profiles
@@ -481,14 +116,19 @@ const MarketplaceItemDetail = () => {
             seller: sellerData ? {
               id: sellerData.id,
               name: sellerData.full_name || 'Anonymous Seller',
-              email: sellerData.email,
-              phone: sellerData.phone,
-              university: sellerData.university
+              email: sellerData.email || '',
+              phone: sellerData.phone || undefined,
+              university: sellerData.university || undefined
             } : undefined
           });
 
-          // Increment view count
-          await supabase.rpc('increment_marketplace_views', { listing_id: id });
+          // Increment view count if view counter function exists
+          try {
+            await supabase.rpc('increment_marketplace_views', { listing_id: id });
+          } catch (rpcError) {
+            // Silently fail if RPC doesn't exist yet
+            console.log('View counter not available');
+          }
 
           // Fetch related items (same category, exclude current)
           if (listingData.category_id) {
@@ -510,22 +150,10 @@ const MarketplaceItemDetail = () => {
         }
       } catch (error) {
         console.error('Error fetching listing:', error);
+        setListing(null);
       } finally {
         setIsLoading(false);
       }
-      */
-
-      // Use mock data
-      const mockItem = getMockListing(id);
-      if (mockItem) {
-        setListing(mockItem);
-        
-        // Get related items
-        const related = getMockRelatedItems(mockItem.category_id, id);
-        setRelatedItems(related);
-      }
-      
-      setIsLoading(false);
     };
 
     fetchListing();

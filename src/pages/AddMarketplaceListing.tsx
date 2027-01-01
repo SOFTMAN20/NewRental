@@ -41,6 +41,8 @@ const AddMarketplaceListing = () => {
   const { toast } = useToast();
 
   const [categories, setCategories] = useState<MarketplaceCategory[]>([]);
+  const [subcategories, setSubcategories] = useState<MarketplaceCategory[]>([]);
+  const [selectedMainCategory, setSelectedMainCategory] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
   const [uploadingImages, setUploadingImages] = useState(false);
   const [formData, setFormData] = useState<ListingFormData>({
@@ -65,40 +67,46 @@ const AddMarketplaceListing = () => {
     }
   }, [user, navigate, toast]);
 
-  // Fetch categories
+  // Fetch categories (main and subcategories)
   useEffect(() => {
     const fetchCategories = async () => {
-      const { data, error } = await supabase
+      // Fetch main categories
+      const { data: mainCats, error: mainError } = await supabase
         .from('marketplace_categories')
         .select('*')
-        .order('name');
+        .is('parent_id', null)
+        .order('display_order');
 
-      if (!error && data) {
-        setCategories(data);
+      if (!mainError && mainCats) {
+        setCategories(mainCats);
+      }
+
+      // Fetch all subcategories
+      const { data: subCats, error: subError } = await supabase
+        .from('marketplace_categories')
+        .select('*')
+        .not('parent_id', 'is', null)
+        .order('parent_id, display_order');
+
+      if (!subError && subCats) {
+        setSubcategories(subCats);
       }
     };
 
     fetchCategories();
   }, []);
 
-  // Load images from localStorage on mount
-  useEffect(() => {
-    if (user) {
-      try {
-        const storageKey = `marketplace_images_${user.id}`;
-        const savedImages = localStorage.getItem(storageKey);
-        if (savedImages) {
-          const parsedImages = JSON.parse(savedImages);
-          setFormData(prev => ({
-            ...prev,
-            images: parsedImages
-          }));
-        }
-      } catch (error) {
-        console.error('Failed to load images from localStorage:', error);
-      }
-    }
-  }, [user]);
+  // Get subcategories for selected main category
+  const getSubcategoriesForMain = (mainCategoryId: string) => {
+    return subcategories.filter(sub => sub.parent_id === mainCategoryId);
+  };
+
+  // Handle main category change
+  const handleMainCategoryChange = (categoryId: string) => {
+    setSelectedMainCategory(categoryId);
+    // Reset category_id when changing main category
+    handleInputChange('category_id', '');
+  };
 
   // Scroll to top
   useEffect(() => {
@@ -113,17 +121,26 @@ const AddMarketplaceListing = () => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    // Check max images limit
+    if (formData.images.length >= 5) {
+      toast({
+        title: 'Maximum Images Reached',
+        description: 'You can upload maximum 5 images per listing',
+        variant: 'destructive'
+      });
+      return;
+    }
+
     setUploadingImages(true);
 
     try {
-      const uploadedBase64: string[] = [];
-
-      // Limit to 3 images max for localStorage space
-      const maxImages = Math.min(files.length, 3);
+      const uploadedUrls: string[] = [];
+      const maxImages = Math.min(files.length, 5 - formData.images.length);
 
       for (let i = 0; i < maxImages; i++) {
         const file = files[i];
         
+        // Validate file type
         if (!file.type.startsWith('image/')) {
           toast({
             title: 'Invalid File',
@@ -133,88 +150,58 @@ const AddMarketplaceListing = () => {
           continue;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
+        // Validate file size (max 10MB)
+        if (file.size > 10 * 1024 * 1024) {
           toast({
             title: 'File Too Large',
-            description: `${file.name} exceeds 5MB`,
+            description: `${file.name} exceeds 10MB limit`,
             variant: 'destructive'
           });
           continue;
         }
 
-        // Compress and convert image to base64
-        const compressedBase64 = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              // Create canvas to resize/compress
-              const canvas = document.createElement('canvas');
-              const ctx = canvas.getContext('2d');
-              
-              // Resize to max 600px width/height (smaller for localStorage)
-              let width = img.width;
-              let height = img.height;
-              const maxSize = 600;
-              
-              if (width > height && width > maxSize) {
-                height = (height * maxSize) / width;
-                width = maxSize;
-              } else if (height > maxSize) {
-                width = (width * maxSize) / height;
-                height = maxSize;
-              }
-              
-              canvas.width = width;
-              canvas.height = height;
-              
-              // Draw and compress (0.5 quality = 50% for smaller size)
-              ctx?.drawImage(img, 0, 0, width, height);
-              const compressedBase64 = canvas.toDataURL('image/jpeg', 0.5);
-              resolve(compressedBase64);
-            };
-            img.onerror = () => reject(new Error('Failed to load image'));
-            img.src = e.target?.result as string;
-          };
-          reader.onerror = () => reject(new Error('Failed to read file'));
-          reader.readAsDataURL(file);
-        });
+        // Create unique filename
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${user!.id}-${Date.now()}-${i}.${fileExt}`;
+        const filePath = `products/${fileName}`;
 
-        uploadedBase64.push(compressedBase64);
+        // Upload to Supabase Storage
+        const { error: uploadError } = await supabase.storage
+          .from('marketplace-products')
+          .upload(filePath, file);
+
+        if (uploadError) {
+          console.error('Upload error:', uploadError);
+          toast({
+            title: 'Upload Failed',
+            description: `Failed to upload ${file.name}`,
+            variant: 'destructive'
+          });
+          continue;
+        }
+
+        // Get public URL
+        const { data: { publicUrl } } = supabase.storage
+          .from('marketplace-products')
+          .getPublicUrl(filePath);
+
+        uploadedUrls.push(publicUrl);
       }
 
-      // Store in localStorage
-      const currentImages = formData.images;
-      const allImages = [...currentImages, ...uploadedBase64].slice(0, 3); // Max 3 images total
-      
-      // Save to localStorage with user's id as key
-      try {
-        const storageKey = `marketplace_images_${user!.id}`;
-        localStorage.setItem(storageKey, JSON.stringify(allImages));
-      } catch (storageError) {
-        console.error('LocalStorage error:', storageError);
-        toast({
-          title: 'Storage Full',
-          description: 'Please clear browser data or use fewer images.',
-          variant: 'destructive'
-        });
-        setUploadingImages(false);
-        return;
-      }
-
+      // Add new images to existing ones
       setFormData(prev => ({
         ...prev,
-        images: allImages
+        images: [...prev.images, ...uploadedUrls]
       }));
 
       toast({
         title: 'Success',
-        description: `${uploadedBase64.length} image(s) uploaded (max 3 total)`
+        description: `${uploadedUrls.length} image(s) uploaded successfully`
       });
     } catch (error) {
       console.error('Error uploading images:', error);
       toast({
-        title: 'Error',
+        title: 'Upload Failed',
         description: 'Failed to upload images',
         variant: 'destructive'
       });
@@ -225,19 +212,6 @@ const AddMarketplaceListing = () => {
 
   const handleRemoveImage = (index: number) => {
     const updatedImages = formData.images.filter((_, i) => i !== index);
-    
-    // Update localStorage
-    try {
-      const storageKey = `marketplace_images_${user!.id}`;
-      if (updatedImages.length > 0) {
-        localStorage.setItem(storageKey, JSON.stringify(updatedImages));
-      } else {
-        localStorage.removeItem(storageKey);
-      }
-    } catch (error) {
-      console.error('LocalStorage error:', error);
-    }
-
     setFormData(prev => ({
       ...prev,
       images: updatedImages
@@ -304,91 +278,44 @@ const AddMarketplaceListing = () => {
     try {
       setSubmitting(true);
 
-      // Create listing object with unique ID
-      const newListing = {
-        id: `listing-${Date.now()}-${Math.random().toString(36).substring(7)}`,
-        seller_id: user.id,
-        seller_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Anonymous',
-        seller_email: user.email || '',
-        title: formData.title.trim(),
-        description: formData.description.trim(),
-        price: parseFloat(formData.price),
-        category_id: formData.category_id,
-        category_name: categories.find(c => c.id === formData.category_id)?.name || 'Other',
-        condition: formData.condition,
-        location: formData.location.trim(),
-        images: formData.images,
-        status: 'active',
-        is_sold: false,
-        views_count: 0,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
-      };
+      // Insert listing into Supabase database
+      const { data, error } = await supabase
+        .from('marketplace_listings')
+        .insert([
+          {
+            seller_id: user.id,
+            category_id: formData.category_id,
+            title: formData.title.trim(),
+            description: formData.description.trim(),
+            price: parseFloat(formData.price),
+            currency: 'TZS',
+            condition: formData.condition,
+            images: formData.images,
+            location: formData.location.trim(),
+            status: 'active',
+            contact_phone: user.phone || null,
+            contact_whatsapp: user.phone || null,
+            is_negotiable: true
+          }
+        ])
+        .select()
+        .single();
 
-      // Save to localStorage
-      try {
-        // Get existing listings
-        const existingListingsJson = localStorage.getItem('marketplace_listings');
-        const existingListings = existingListingsJson ? JSON.parse(existingListingsJson) : [];
-        
-        // Keep only last 10 listings to save space
-        const recentListings = existingListings.slice(0, 10);
-        
-        // Add new listing
-        recentListings.unshift(newListing); // Add at the beginning
-        
-        // Try to save
-        const newListingsJson = JSON.stringify(recentListings);
-        
-        try {
-          localStorage.setItem('marketplace_listings', newListingsJson);
-        } catch (quotaError: any) {
-          // If still fails, keep only last 5 listings
-          const minimalListings = recentListings.slice(0, 5);
-          localStorage.setItem('marketplace_listings', JSON.stringify(minimalListings));
-          
-          toast({
-            title: 'Storage Warning',
-            description: 'Old listings cleared to make space.',
-            variant: 'default'
-          });
-        }
+      if (error) throw error;
 
-        // Clear the images storage for this user
-        const storageKey = `marketplace_images_${user.id}`;
-        localStorage.removeItem(storageKey);
+      toast({
+        title: 'Success! 🎉',
+        description: 'Your item has been listed',
+      });
 
-        toast({
-          title: 'Success! 🎉',
-          description: 'Your item has been listed',
-        });
-
-        // Navigate to the listing detail page
-        navigate(`/marketplace/${newListing.id}`);
-      } catch (storageError: any) {
-        console.error('LocalStorage error:', storageError);
-        
-        let errorMsg = 'Failed to save listing. ';
-        
-        if (storageError.name === 'QuotaExceededError') {
-          errorMsg += 'Storage is full. Please clear browser data: Press F12 → Application → Storage → Clear Site Data';
-        } else {
-          errorMsg += 'Please try with fewer or smaller images.';
-        }
-        
-        toast({
-          title: 'Storage Error',
-          description: errorMsg,
-          variant: 'destructive',
-          duration: 10000
-        });
-      }
+      // Navigate to marketplace page
+      navigate('/marketplace');
     } catch (error: any) {
       console.error('Error submitting listing:', error);
 
       toast({
         title: 'Error',
-        description: 'Failed to create listing',
+        description: error.message || 'Failed to create listing',
         variant: 'destructive'
       });
     } finally {
@@ -487,27 +414,79 @@ const AddMarketplaceListing = () => {
 
               {/* Category & Condition Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              {/* Category Selection - Two-step process */}
+              <div className="space-y-4">
+                {/* Step 1: Main Category */}
                 <div>
-                  <Label htmlFor="category" className="text-base font-semibold text-gray-900 mb-2">
+                  <Label htmlFor="main-category" className="text-base font-semibold text-gray-900 mb-2">
                     Category <span className="text-red-500">*</span>
                   </Label>
                   <Select
-                    value={formData.category_id}
-                    onValueChange={(value) => handleInputChange('category_id', value)}
+                    value={selectedMainCategory}
+                    onValueChange={handleMainCategoryChange}
                     required
                   >
                     <SelectTrigger className="h-12 rounded-xl border-2">
-                      <SelectValue placeholder="Select category" />
+                      <SelectValue placeholder="Select main category" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="max-h-80">
                       {categories.map((cat) => (
-                        <SelectItem key={cat.id} value={cat.id}>
-                          {cat.name}
+                        <SelectItem 
+                          key={cat.id} 
+                          value={cat.id}
+                          className="py-3 cursor-pointer hover:bg-gray-50"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg">{cat.icon}</span>
+                            <div>
+                              <div className="font-medium text-gray-900">{cat.name}</div>
+                              <div className="text-xs text-gray-500">{cat.name_sw}</div>
+                            </div>
+                          </div>
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
+
+                {/* Step 2: Subcategory (shown after main category selected) */}
+                {selectedMainCategory && getSubcategoriesForMain(selectedMainCategory).length > 0 && (
+                  <div className="pl-4 border-l-2 border-primary/30">
+                    <Label htmlFor="subcategory" className="text-base font-semibold text-gray-900 mb-2">
+                      Specific Type <span className="text-red-500">*</span>
+                    </Label>
+                    <Select
+                      value={formData.category_id}
+                      onValueChange={(value) => handleInputChange('category_id', value)}
+                      required
+                    >
+                      <SelectTrigger className="h-12 rounded-xl border-2">
+                        <SelectValue placeholder="Select specific type" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-80">
+                        {getSubcategoriesForMain(selectedMainCategory).map((subcat) => (
+                          <SelectItem 
+                            key={subcat.id} 
+                            value={subcat.id}
+                            className="py-2.5 cursor-pointer hover:bg-gray-50"
+                          >
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm">{subcat.icon}</span>
+                              <div>
+                                <div className="font-medium text-gray-900">{subcat.name}</div>
+                                <div className="text-xs text-gray-500">{subcat.name_sw}</div>
+                              </div>
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-sm text-gray-500 mt-1.5">
+                      Choose the most specific category for your item
+                    </p>
+                  </div>
+                )}
+              </div>
 
                 <div>
                   <Label htmlFor="condition" className="text-base font-semibold text-gray-900 mb-2">

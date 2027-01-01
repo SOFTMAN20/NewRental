@@ -46,8 +46,7 @@ const MobileBottomNav = () => {
       }
 
       try {
-        const { createClient } = await import('@/lib/integrations/supabase/client');
-        const supabase = createClient();
+        const { supabase } = await import('@/lib/integrations/supabase/client');
         
         const { data, error } = await supabase
           .from('profiles')
@@ -110,7 +109,7 @@ const MobileBottomNav = () => {
       id: 'post',
       icon: <Plus className="h-5 w-5" />,
       label: 'Post',
-      path: user ? '/add-property' : '/signin?redirect=add-property',
+      path: user ? '/choose-category' : '/signin?redirect=choose-category',
       requiresAuth: true
     },
     {
