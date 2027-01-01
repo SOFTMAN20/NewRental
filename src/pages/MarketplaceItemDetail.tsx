@@ -218,9 +218,16 @@ const MarketplaceItemDetail = () => {
 
   // WhatsApp integration
   const getWhatsAppLink = () => {
-    if (!listing?.seller?.phone) return '#';
+    // Use contact_whatsapp first, fallback to seller.phone
+    const phoneNumber = listing?.contact_whatsapp || listing?.seller?.phone;
+    if (!phoneNumber) return '#';
 
-    const cleanPhone = listing.seller.phone.replace(/[^0-9]/g, '');
+    const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
+    // Add +255 if number starts with 0
+    const formattedPhone = cleanPhone.startsWith('0') 
+      ? `255${cleanPhone.substring(1)}` 
+      : cleanPhone;
+    
     const itemUrl = window.location.href;
     const formattedPrice = `TZS ${Number(listing.price).toLocaleString()}`;
     const condition = listing.condition?.replace(/_/g, ' ') || 'N/A';
@@ -239,7 +246,7 @@ Hi! I'm interested in this item. Is it still available?
 
 ${imageUrl ? `📸 *Image:* ${imageUrl}` : ''}`;
 
-    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
   };
 
   // Loading state
@@ -487,7 +494,7 @@ ${imageUrl ? `📸 *Image:* ${imageUrl}` : ''}`;
 
                   {/* Action Buttons - Desktop Only */}
                   <div className="hidden lg:block space-y-3">
-                    {!listing.is_sold && listing.seller?.phone && (
+                    {!listing.is_sold && (listing.contact_whatsapp || listing.seller?.phone) && (
                       <a
                         href={getWhatsAppLink()}
                         target="_blank"
@@ -609,13 +616,13 @@ ${imageUrl ? `📸 *Image:* ${imageUrl}` : ''}`;
       </div>
 
       {/* Fixed Bottom Sheet - Mobile Contact Buttons */}
-      {!listing.is_sold && listing.seller?.phone && (
+      {!listing.is_sold && (listing.contact_whatsapp || listing.seller?.phone) && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-2xl">
           <div className="px-4 py-3 safe-bottom">
             <div className="flex gap-3">
               {/* Phone Call Button */}
               <a
-                href={`tel:${listing.seller.phone}`}
+                href={`tel:${listing.contact_whatsapp || listing.seller?.phone}`}
                 className="flex-1"
               >
                 <Button className="w-full bg-primary hover:bg-primary/90 text-white h-14 text-base font-semibold shadow-lg">

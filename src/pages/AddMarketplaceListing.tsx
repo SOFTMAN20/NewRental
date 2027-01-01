@@ -32,6 +32,7 @@ interface ListingFormData {
   category_id: string;
   condition: string;
   location: string;
+  whatsapp: string;
   images: string[];
 }
 
@@ -52,6 +53,7 @@ const AddMarketplaceListing = () => {
     category_id: '',
     condition: 'good',
     location: '',
+    whatsapp: '',
     images: []
   });
 
@@ -242,6 +244,15 @@ const AddMarketplaceListing = () => {
     if (!formData.location?.trim()) {
       errors.push('Please provide a location');
     }
+    if (!formData.whatsapp?.trim()) {
+      errors.push('Please provide WhatsApp number');
+    } else {
+      // Validate WhatsApp format
+      const whatsappClean = formData.whatsapp.replace(/\s+/g, '');
+      if (!/^(\+?255|0)[67]\d{8}$/.test(whatsappClean)) {
+        errors.push('Invalid WhatsApp number format. Use: 0712345678 or +255712345678');
+      }
+    }
     if (!formData.images || formData.images.length === 0) {
       errors.push('Please upload at least one image');
     }
@@ -293,8 +304,8 @@ const AddMarketplaceListing = () => {
             images: formData.images,
             location: formData.location.trim(),
             status: 'active',
-            contact_phone: user.phone || null,
-            contact_whatsapp: user.phone || null,
+            contact_phone: formData.whatsapp.trim(),
+            contact_whatsapp: formData.whatsapp.trim(),
             is_negotiable: true
           }
         ])
@@ -541,6 +552,25 @@ const AddMarketplaceListing = () => {
                     required
                   />
                 </div>
+              </div>
+
+              {/* WhatsApp Number */}
+              <div>
+                <Label htmlFor="whatsapp" className="text-base font-semibold text-gray-900 mb-2">
+                  WhatsApp Number <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="whatsapp"
+                  type="tel"
+                  placeholder="e.g., 0712345678 or +255712345678"
+                  value={formData.whatsapp}
+                  onChange={(e) => handleInputChange('whatsapp', e.target.value)}
+                  className="h-12 text-base rounded-xl border-2 focus:border-primary"
+                  required
+                />
+                <p className="text-sm text-gray-500 mt-1.5">
+                  💬 Buyers will contact you via WhatsApp to purchase this item
+                </p>
               </div>
             </CardContent>
           </Card>
